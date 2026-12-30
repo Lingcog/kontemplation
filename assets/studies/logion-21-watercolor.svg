@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <filter id="wc-soft21" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="21" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="1.4"/>
+    </filter>
+    <filter id="wc-glow21" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <radialGradient id="bg-parch21" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F5EBDC"/>
+    </radialGradient>
+    <radialGradient id="lamp-glow21" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F5D36C" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#D6AB69" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#D6AB69" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg-parch21)"/>
+
+  <!-- Ground / Field horizon -->
+  <path d="M 55 370 L 745 370" stroke="#9C7A54" stroke-width="4" stroke-linecap="round" opacity="0.45" filter="url(#wc-soft21)"/>
+  <rect x="55" y="372" width="690" height="44" fill="#D8C3A0" opacity="0.22" filter="url(#wc-soft21)"/>
+
+  <!-- 1. Left: Two serene figures giving back the field (Nøgne / Afkald / Kosmos) -->
+  <g filter="url(#wc-soft21)">
+    <ellipse cx="145" cy="340" rx="68" ry="52" fill="#87B1C9" opacity="0.18"/>
+    <circle cx="122" cy="312" r="9" fill="#5A4A36" opacity="0.82"/>
+    <path d="M 122 322 L 122 352 M 108 332 L 136 332 M 122 352 L 112 370 M 122 352 L 132 370" stroke="#5A4A36" stroke-width="3" stroke-linecap="round" opacity="0.82"/>
+    <circle cx="168" cy="316" r="9" fill="#5A4A36" opacity="0.82"/>
+    <path d="M 168 326 L 168 354 M 154 336 L 182 336 M 168 354 L 158 370 M 168 354 L 178 370" stroke="#5A4A36" stroke-width="3" stroke-linecap="round" opacity="0.82"/>
+  </g>
+
+  <!-- 2. Center: Dark cloud above house (Kriminelle væsner / Stjæle ubemærket) & House (Ejendele) -->
+  <g filter="url(#wc-soft21)">
+    <!-- Storm cloud above -->
+    <ellipse cx="362" cy="145" rx="92" ry="44" fill="#7D858C" opacity="0.46"/>
+    <ellipse cx="412" cy="158" rx="66" ry="34" fill="#687078" opacity="0.38"/>
+    <!-- Subtle dark streak toward roof -->
+    <path d="M 332 185 L 355 240 L 340 245 L 368 292" fill="none" stroke="#585855" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+    <!-- Protective golden arch around house -->
+    <path d="M 310 370 A 98 112 0 0 1 506 370" fill="none" stroke="#D6AB69" stroke-width="3.5" stroke-dasharray="9 7" opacity="0.75"/>
+    <!-- Warm terracotta house -->
+    <rect x="356" y="286" width="104" height="84" rx="4" fill="#B5754F" opacity="0.68"/>
+    <polygon points="344,290 408,242 472,290" fill="#8C593B" opacity="0.76"/>
+    <rect x="394" y="324" width="28" height="46" rx="3" fill="#FBF6EE" opacity="0.85"/>
+  </g>
+
+  <!-- 3. Right: Ripe Vine & Golden Sickle (Kairos — det rette øjeblik i tiden) -->
+  <g filter="url(#wc-soft21)">
+    <path d="M 632 370 Q 642 308 618 258 M 636 312 Q 674 286 692 262" fill="none" stroke="#7A5A3E" stroke-width="5.5" stroke-linecap="round" opacity="0.82"/>
+    <!-- Vine leaves -->
+    <ellipse cx="606" cy="274" rx="16" ry="10" fill="#739463" opacity="0.75"/>
+    <ellipse cx="662" cy="270" rx="18" ry="11" fill="#739463" opacity="0.75"/>
+    <!-- Grape clusters -->
+    <circle cx="614" cy="304" r="10" fill="#6F5388" opacity="0.78"/>
+    <circle cx="624" cy="316" r="9" fill="#6F5388" opacity="0.72"/>
+    <circle cx="674" cy="302" r="10" fill="#6F5388" opacity="0.78"/>
+    <circle cx="684" cy="314" r="9" fill="#6F5388" opacity="0.72"/>
+    <!-- Golden crescent sickle (Kairos) -->
+    <path d="M 716 276 A 26 26 0 1 1 704 322" fill="none" stroke="#C39A19" stroke-width="5.5" stroke-linecap="round" opacity="0.88"/>
+  </g>
+
+  <!-- 4. Bottom-center: Glowing Oil Lamp (Liv, Helligånd, Gnosis, Kærlighed, Lys) -->
+  <circle cx="408" cy="495" r="76" fill="url(#lamp-glow21)" filter="url(#wc-glow21)"/>
+  <g filter="url(#wc-soft21)">
+    <path d="M 372 522 Q 408 542 446 522 L 456 508 L 366 508 Z" fill="#C39A19" opacity="0.82"/>
+    <path d="M 408 498 C 398 482, 404 468, 408 456 C 414 468, 418 482, 408 498 Z" fill="#F5CA53" opacity="0.95"/>
+  </g>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <filter id="wc-soft18" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="18" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="1.5"/>
+    </filter>
+    <filter id="wc-glow18" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <radialGradient id="bg-parch18" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F5EBDC"/>
+    </radialGradient>
+    <radialGradient id="sage-aura18" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9BB68C" stop-opacity="0.65"/>
+      <stop offset="65%" stop-color="#D6AB69" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#D6AB69" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="source-glow18" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F3CE68" stop-opacity="0.85"/>
+      <stop offset="65%" stop-color="#7EA6BE" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#7EA6BE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg-parch18)"/>
+
+  <!-- Top-center: Ascending sage-gold reorientation halo (Imago Dei / Ikke smage døden) -->
+  <circle cx="445" cy="145" r="135" fill="url(#sage-aura18)" filter="url(#wc-glow18)"/>
+  <g filter="url(#wc-soft18)" fill="none" stroke-linecap="round">
+    <path d="M 355 158 A 95 95 0 0 1 535 158" stroke="#7A9E6B" stroke-width="10" opacity="0.45"/>
+    <path d="M 380 165 A 68 68 0 0 1 510 165" stroke="#8FB07C" stroke-width="8" opacity="0.6"/>
+    <path d="M 405 172 A 42 42 0 0 1 485 172" stroke="#D6AB69" stroke-width="7" opacity="0.78"/>
+    <!-- Figure on luminous platform -->
+    <polygon points="402,202 488,202 472,220 418,220" fill="#D6AB69" opacity="0.32" stroke="#B68B46" stroke-width="1.8"/>
+    <circle cx="445" cy="162" r="8" fill="#5A4A36" opacity="0.82"/>
+    <path d="M 445 171 L 445 198 M 431 180 L 459 180 M 445 198 L 435 212 M 445 198 L 455 212" stroke="#5A4A36" stroke-width="3" opacity="0.82"/>
+  </g>
+
+  <!-- Center-left: Cerulean-blue cycle returning to Source (Kilde -> Begyndelsen -> Enden) -->
+  <circle cx="235" cy="162" r="66" fill="url(#source-glow18)" filter="url(#wc-glow18)"/>
+  <g filter="url(#wc-soft18)" fill="none" stroke-linecap="round">
+    <path d="M 245 178 A 145 145 0 1 0 430 280" stroke="#4D82A8" stroke-width="12" opacity="0.62"/>
+    <path d="M 260 192 A 130 130 0 1 0 415 288" stroke="#D6AB69" stroke-width="4" opacity="0.5"/>
+    <!-- Glowing Source orb at top-left of cycle -->
+    <circle cx="235" cy="162" r="18" fill="#F2C962" opacity="0.85"/>
+  </g>
+
+  <!-- Right: Conflict / Sword / War warm muted ember block with horizontal streaks -->
+  <g filter="url(#wc-soft18)">
+    <path d="M 435 318 L 592 318" stroke="#E5BE5C" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+    <path d="M 430 344 L 592 344" stroke="#D98338" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+    <path d="M 426 370 L 592 370" stroke="#C44B3B" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+    <rect x="596" y="286" width="128" height="114" rx="12" fill="#B5654D" opacity="0.24" stroke="#8C4838" stroke-width="2.6"/>
+  </g>
+
+  <!-- Bottom-left: Questions about the Beginning (Gnosis & Love golden-rose wash) -->
+  <g filter="url(#wc-soft18)">
+    <ellipse cx="182" cy="472" rx="95" ry="52" fill="#D6AB69" opacity="0.22"/>
+    <circle cx="152" cy="470" r="22" fill="#C9745E" opacity="0.45"/>
+    <circle cx="212" cy="470" r="22" fill="#7EA6BE" opacity="0.45"/>
+  </g>
+</svg>

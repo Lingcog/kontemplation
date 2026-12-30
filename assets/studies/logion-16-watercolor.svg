@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <filter id="wc-soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="16" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="1.4"/>
+    </filter>
+    <filter id="wc-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <radialGradient id="bg-parch" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F6ECDC"/>
+    </radialGradient>
+    <radialGradient id="gold-sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F3CE68" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#D6AB69" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#D6AB69" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="axis-gold" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#C87533" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#D6AB69" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#F5D67B" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="ego-wash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7B848C" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#7B848C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flame-wash" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#E47A3A" stop-opacity="0.65"/>
+      <stop offset="65%" stop-color="#D65A48" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#D65A48" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg-parch)"/>
+
+  <!-- Soft watercolor sky halo around vertical axis -->
+  <circle cx="408" cy="145" r="145" fill="url(#gold-sun)" filter="url(#wc-glow)"/>
+
+  <!-- 1. Left: Closed Ego Box (Stabilitet / Bekvemmelighed) -->
+  <g filter="url(#wc-soft)">
+    <ellipse cx="148" cy="235" rx="92" ry="88" fill="url(#ego-wash)"/>
+    <rect x="92" y="168" width="112" height="124" rx="10" fill="none" stroke="#6E757A" stroke-width="3.2" stroke-dasharray="9 6" opacity="0.75"/>
+    <circle cx="148" cy="222" r="24" fill="none" stroke="#6E757A" stroke-width="2.4" opacity="0.65"/>
+    <rect x="104" y="298" width="88" height="22" rx="6" fill="#A69888" opacity="0.35"/>
+  </g>
+
+  <!-- 2. Center-left: Chaos Lightning & Alchemical Flame (Kaos bliver et redskab) -->
+  <g filter="url(#wc-soft)">
+    <ellipse cx="292" cy="252" rx="68" ry="74" fill="url(#flame-wash)"/>
+    <path d="M 272 365 L 298 282 L 274 276 L 310 185 L 288 262 L 312 268 Z" fill="#E3B33A" opacity="0.88"/>
+    <path d="M 294 178 C 282 152, 294 134, 304 118 C 314 136, 324 150, 310 178 Z" fill="#D95D39" opacity="0.8"/>
+    <path d="M 298 175 C 292 158, 298 146, 304 136 C 310 148, 313 158, 306 175 Z" fill="#F2C85B" opacity="0.9"/>
+  </g>
+
+  <!-- 3. Center: Vertical Axis & Reorientation (Vertikale / Guds rige) -->
+  <g filter="url(#wc-soft)">
+    <path d="M 408 495 L 408 98" stroke="url(#axis-gold)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 332 232 L 484 232" stroke="#D98338" stroke-width="9" stroke-linecap="round" opacity="0.82"/>
+    <!-- Radiating golden ripples at top -->
+    <path d="M 378 122 A 34 34 0 0 1 438 122" fill="none" stroke="#D6AB69" stroke-width="2.5" opacity="0.7"/>
+    <path d="M 362 104 A 52 52 0 0 1 454 104" fill="none" stroke="#D6AB69" stroke-width="2" opacity="0.5"/>
+    <path d="M 348 86 A 70 70 0 0 1 468 86" fill="none" stroke="#D6AB69" stroke-width="1.5" opacity="0.35"/>
+    <!-- Minimalist serene figure standing on the vertical axis -->
+    <circle cx="408" cy="194" r="9" fill="#5E4B32" opacity="0.82"/>
+    <path d="M 408 204 L 408 232 M 392 214 L 424 214" stroke="#5E4B32" stroke-width="3.2" stroke-linecap="round" opacity="0.82"/>
+  </g>
+
+  <!-- 4. Lower-right: Concentric Inner Cosmos Arcs (Ego -> Husstand -> Familie -> Samfund -> Nation -> Jorden) -->
+  <g filter="url(#wc-soft)" fill="none" stroke-linecap="round">
+    <path d="M 470 480 A 155 155 0 0 1 756 480" stroke="#7A8F74" stroke-width="10" opacity="0.45"/>
+    <path d="M 494 480 A 131 131 0 0 1 732 480" stroke="#8FA17D" stroke-width="9" opacity="0.52"/>
+    <path d="M 518 480 A 107 107 0 0 1 708 480" stroke="#B7A167" stroke-width="8" opacity="0.58"/>
+    <path d="M 542 480 A 83 83 0 0 1 684 480" stroke="#D6AB69" stroke-width="7.5" opacity="0.68"/>
+    <path d="M 566 480 A 59 59 0 0 1 660 480" stroke="#D4844A" stroke-width="7" opacity="0.72"/>
+    <path d="M 590 480 A 35 35 0 0 1 636 480" stroke="#B65B46" stroke-width="6.5" opacity="0.78"/>
+    <!-- Integrating golden stream back into vertical axis -->
+    <path d="M 488 430 Q 448 415 416 410" stroke="#C39A19" stroke-width="4" opacity="0.7"/>
+  </g>
+
+  <!-- 5. Lower-left: Wisdom / Discernment golden-sage bloom -->
+  <g filter="url(#wc-soft)">
+    <ellipse cx="164" cy="462" rx="76" ry="54" fill="#90A482" opacity="0.22"/>
+    <path d="M 118 470 Q 164 418 210 470 Q 164 504 118 470 Z" fill="#D6AB69" opacity="0.45"/>
+    <circle cx="164" cy="462" r="14" fill="#C39A19" opacity="0.75"/>
+  </g>
+</svg>

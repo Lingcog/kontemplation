@@ -1,0 +1,10 @@
+{
+  "name": "ooow-contemplative-app",
+  "version": "1.0.0",
+  "description": "Spirituel PWA for The Oriental Orthodox Order in the West (kontemplative sange sorteret efter sprog)",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}

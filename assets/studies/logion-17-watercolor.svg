@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <filter id="wc-soft17" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="17" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="1.6"/>
+    </filter>
+    <filter id="wc-glow17" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <radialGradient id="bg-parch17" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F5EBDC"/>
+    </radialGradient>
+    <radialGradient id="higher-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F5D77A" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#87B1C9" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#87B1C9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="heart-glow17" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D9735B" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#D9735B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg-parch17)"/>
+
+  <!-- 1. Ascending luminous spheres (Højere selv / Sfærer / Guds rige) -->
+  <circle cx="400" cy="185" r="215" fill="url(#higher-glow)" filter="url(#wc-glow17)"/>
+
+  <g filter="url(#wc-soft17)" fill="none" stroke-linecap="round">
+    <path d="M 155 340 A 250 250 0 0 1 645 340" stroke="#7FA7BE" stroke-width="14" opacity="0.38"/>
+    <path d="M 205 352 A 200 200 0 0 1 595 352" stroke="#A6B89E" stroke-width="12" opacity="0.45"/>
+    <path d="M 252 365 A 152 152 0 0 1 548 365" stroke="#D6AB69" stroke-width="11" opacity="0.58"/>
+    <path d="M 296 380 A 106 106 0 0 1 504 380" stroke="#E5BE5C" stroke-width="10" opacity="0.72"/>
+    <path d="M 336 396 A 66 66 0 0 1 464 396" stroke="#F4D57A" stroke-width="8" opacity="0.82"/>
+    <!-- Vertical ascending light stream -->
+    <path d="M 400 430 L 400 95" stroke="#F3D16A" stroke-width="10" opacity="0.55"/>
+  </g>
+
+  <!-- 2. Center-bottom: Lower Self standing in unity ("Når du er blevet én") -->
+  <g filter="url(#wc-soft17)">
+    <polygon points="315,472 485,472 455,505 345,505" fill="#D6AB69" opacity="0.32" stroke="#B68B46" stroke-width="2"/>
+    <!-- Standing serene figure -->
+    <circle cx="400" cy="402" r="11" fill="#5A4A36" opacity="0.84"/>
+    <path d="M 400 414 L 400 456 M 378 426 Q 400 416 422 426 M 400 456 L 386 482 M 400 456 L 414 482" stroke="#5A4A36" stroke-width="3.6" stroke-linecap="round" opacity="0.84"/>
+    <!-- Luminous golden halo of inner sight -->
+    <circle cx="400" cy="396" r="24" fill="#F2C85B" opacity="0.32"/>
+  </g>
+
+  <!-- 3. Left: Soul Heart ("Det er til rådighed for sjælen") -->
+  <g filter="url(#wc-soft17)">
+    <circle cx="176" cy="415" r="64" fill="url(#heart-glow17)"/>
+    <path d="M 176 446 C 142 422, 134 394, 152 382 C 164 374, 174 384, 176 392 C 178 384, 188 374, 200 382 C 218 394, 210 422, 176 446 Z" fill="#C9644C" opacity="0.78"/>
+  </g>
+
+  <!-- 4. Right: Guide emerging in golden mist ("Guide dukker op" / "Reorientering") -->
+  <g filter="url(#wc-soft17)">
+    <circle cx="645" cy="408" r="58" fill="url(#higher-glow)" opacity="0.85"/>
+    <circle cx="645" cy="382" r="10" fill="#8C6B32" opacity="0.8"/>
+    <path d="M 645 394 L 645 432 M 628 408 L 662 402 M 645 432 L 634 456 M 645 432 L 656 456" stroke="#8C6B32" stroke-width="3.4" stroke-linecap="round" opacity="0.8"/>
+    <!-- Gentle connecting ray from soul past / upper right -->
+    <path d="M 552 246 Q 625 275 645 352" fill="none" stroke="#D6AB69" stroke-width="3.5" stroke-dasharray="6 6" opacity="0.7"/>
+  </g>
+</svg>

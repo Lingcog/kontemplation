@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kontemplation — Omdirigerer...</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var base = path.indexOf("/kontemplation") === 0 ? "/kontemplation" : "";
+        var rel = path.slice(base.length) || "/";
+        var target = base + "/?p=" + encodeURIComponent(rel + window.location.search + window.location.hash);
+        window.location.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <filter id="wc-soft24" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="24" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="1.5"/>
+    </filter>
+    <filter id="wc-glow24" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <radialGradient id="bg-parch24" cx="50%" cy="46%" r="70%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F5EBDC"/>
+    </radialGradient>
+    <radialGradient id="light-being-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F7DA73" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#D6AB69" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#D6AB69" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="inner-darkness" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6B6D70" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#6B6D70" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg-parch24)"/>
+
+  <!-- Subtle grey inner darkness washes dissolving behind the golden rays -->
+  <g filter="url(#wc-glow24)">
+    <ellipse cx="320" cy="340" rx="115" ry="95" fill="url(#inner-darkness)"/>
+    <ellipse cx="495" cy="270" rx="115" ry="90" fill="url(#inner-darkness)"/>
+    <circle cx="400" cy="290" r="195" fill="url(#light-being-glow)"/>
+  </g>
+
+  <!-- Radiant golden rays shining outward from the heart -->
+  <g filter="url(#wc-soft24)" stroke-linecap="round">
+    <line x1="400" y1="295" x2="145" y2="215" stroke="#F0C74B" stroke-width="10" opacity="0.72"/>
+    <line x1="400" y1="295" x2="132" y2="325" stroke="#E5B842" stroke-width="8" opacity="0.65"/>
+    <line x1="400" y1="295" x2="195" y2="455" stroke="#F0C74B" stroke-width="9" opacity="0.68"/>
+    <line x1="400" y1="295" x2="655" y2="205" stroke="#F0C74B" stroke-width="10" opacity="0.72"/>
+    <line x1="400" y1="295" x2="668" y2="335" stroke="#E5B842" stroke-width="8" opacity="0.65"/>
+    <line x1="400" y1="295" x2="605" y2="458" stroke="#F0C74B" stroke-width="9" opacity="0.68"/>
+  </g>
+
+  <!-- Luminous Light-Being silhouette (Et lys-væsen) with halo & burning heart (Topos) -->
+  <g filter="url(#wc-soft24)">
+    <!-- Golden Halo -->
+    <circle cx="400" cy="142" r="46" fill="#F5D678" opacity="0.65" stroke="#C39A19" stroke-width="3"/>
+    <!-- Head & tranquil shoulders -->
+    <circle cx="400" cy="142" r="24" fill="#FBF6EE" stroke="#8C6B32" stroke-width="2.6" opacity="0.9"/>
+    <path d="M 310 390 C 312 278, 336 218, 400 218 C 464 218, 488 278, 490 390" fill="#FFFDF7" fill-opacity="0.55" stroke="#B68B46" stroke-width="3" stroke-linecap="round"/>
+    <!-- Burning Crimson-Gold Heart (Topos — der hvor Jesus er indvendigt) -->
+    <path d="M 400 330 C 362 302, 354 270, 374 256 C 388 246, 398 258, 400 266 C 402 258, 412 246, 426 256 C 446 270, 438 302, 400 330 Z" fill="#C94F4F" opacity="0.88"/>
+    <path d="M 400 296 C 388 276, 394 258, 400 244 C 408 258, 412 276, 400 296 Z" fill="#F5C84B" opacity="0.92"/>
+  </g>
+
+  <!-- Subtle glowing seeds of Spirit's fruit on left -->
+  <g filter="url(#wc-soft24)">
+    <circle cx="152" cy="402" r="14" fill="#89A878" opacity="0.65"/>
+    <circle cx="182" cy="426" r="11" fill="#D6AB69" opacity="0.72"/>
+  </g>
+</svg>

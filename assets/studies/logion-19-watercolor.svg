@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <filter id="wc-soft19" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="19" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="1.4"/>
+    </filter>
+    <filter id="wc-glow19" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <radialGradient id="bg-parch19" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F5EBDC"/>
+    </radialGradient>
+    <radialGradient id="paradise-sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F5D36C" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#D6AB69" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#D6AB69" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="stone-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D6AB69" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#D6AB69" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg-parch19)"/>
+
+  <!-- 1. Top: Spiritual Genesis & Dimensions (green-gold overarching arcs) -->
+  <g filter="url(#wc-soft19)" fill="none" stroke-linecap="round">
+    <path d="M 110 315 A 295 255 0 0 1 690 315" stroke="#7EA36F" stroke-width="14" opacity="0.35"/>
+    <path d="M 155 325 A 250 215 0 0 1 645 325" stroke="#92B37F" stroke-width="12" opacity="0.46"/>
+    <path d="M 200 335 A 205 175 0 0 1 600 335" stroke="#B7C496" stroke-width="10" opacity="0.52"/>
+  </g>
+
+  <!-- 2. Center: Paradise & Time golden ring with the 5 colored symbolic forms -->
+  <circle cx="242" cy="240" r="68" fill="url(#paradise-sun)" filter="url(#wc-glow19)"/>
+  <g filter="url(#wc-soft19)">
+    <!-- Golden circle of Time enclosing Paradise -->
+    <circle cx="400" cy="298" r="118" fill="#FFFBF0" fill-opacity="0.65" stroke="#D6AB69" stroke-width="9"/>
+    <!-- Sun upper-left of circle -->
+    <circle cx="242" cy="240" r="22" fill="#F0C045" opacity="0.9"/>
+    <!-- 5 colored geometric symbols inside Paradise (the 5 trees) -->
+    <polygon points="348,252 328,284 368,284" fill="#7D5BA6" opacity="0.82"/>
+    <circle cx="352" cy="326" r="18" fill="#C94F4F" opacity="0.82"/>
+    <rect x="424" y="252" width="32" height="32" rx="4" fill="#3B8258" opacity="0.82"/>
+    <rect x="422" y="302" width="52" height="22" rx="4" fill="#DF8334" opacity="0.85"/>
+    <polygon points="444,342 456,368 432,368" fill="#E8C243" opacity="0.88"/>
+    <polygon points="444,376 456,350 432,350" fill="#E8C243" opacity="0.88"/>
+  </g>
+
+  <!-- 3. Lower-center: Physical Manifestation — Living Glowing Stone -->
+  <circle cx="400" cy="495" r="78" fill="url(#stone-glow)" filter="url(#wc-glow19)"/>
+  <g filter="url(#wc-soft19)">
+    <path d="M 400 418 L 400 462" stroke="#D6AB69" stroke-width="4" stroke-dasharray="6 5" opacity="0.7"/>
+    <ellipse cx="400" cy="498" rx="54" ry="30" fill="#B5A694" opacity="0.72" stroke="#7A6D5E" stroke-width="2.5"/>
+    <ellipse cx="390" cy="490" rx="22" ry="10" fill="#F3E6D3" opacity="0.6"/>
+  </g>
+
+  <!-- 4. Lower-right: Blessed / Epiphany / Kabbalistic manifestation dots (4-8) -->
+  <g filter="url(#wc-soft19)">
+    <circle cx="645" cy="430" r="14" fill="#6E8EB0" opacity="0.65"/>
+    <circle cx="680" cy="458" r="14" fill="#C95A48" opacity="0.65"/>
+    <circle cx="645" cy="488" r="16" fill="#E8C243" opacity="0.8"/>
+    <circle cx="680" cy="516" r="14" fill="#6E9E75" opacity="0.65"/>
+    <circle cx="645" cy="544" r="14" fill="#D98338" opacity="0.65"/>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <filter id="wc-soft30" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="30" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feGaussianBlur in="disp" stdDeviation="1.4"/>
+    </filter>
+    <filter id="wc-glow30" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <radialGradient id="bg-parch30" cx="50%" cy="48%" r="70%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F5EBDC"/>
+    </radialGradient>
+    <radialGradient id="dance-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F5D36C" stop-opacity="0.78"/>
+      <stop offset="55%" stop-color="#D98338" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#D98338" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg-parch30)"/>
+
+  <!-- Central Divine Dance Halo -->
+  <circle cx="400" cy="300" r="190" fill="url(#dance-glow)" filter="url(#wc-glow30)"/>
+
+  <!-- Horizontal "JEG ... ER" axis with radiating light strokes on left & right -->
+  <g filter="url(#wc-soft30)" stroke-linecap="round">
+    <line x1="150" y1="300" x2="650" y2="300" stroke="#D6AB69" stroke-width="3.5" stroke-dasharray="6 12" opacity="0.7"/>
+    <!-- Left "JEG" sunburst -->
+    <circle cx="132" cy="300" r="34" fill="#F3CE68" opacity="0.45"/>
+    <path d="M 80 260 L 102 276 M 70 300 L 96 300 M 80 340 L 102 324" stroke="#C39A19" stroke-width="3.5" opacity="0.7"/>
+    <!-- Right "ER" sunburst -->
+    <circle cx="668" cy="300" r="34" fill="#F3CE68" opacity="0.45"/>
+    <path d="M 720 260 L 698 276 M 730 300 L 704 300 M 720 340 L 698 324" stroke="#C39A19" stroke-width="3.5" opacity="0.7"/>
+  </g>
+
+  <!-- Three-fold Trinitarian Dance Ring (Faderen / Sønnen / Helligånd) -->
+  <g filter="url(#wc-soft30)" fill="none" stroke-linecap="round">
+    <circle cx="400" cy="300" r="142" stroke="#D6AB69" stroke-width="4" stroke-dasharray="10 8" opacity="0.65"/>
+    <!-- Three warm amber dance arcs -->
+    <path d="M 426 160 A 142 142 0 0 1 536 340" stroke="#D98338" stroke-width="11" opacity="0.78"/>
+    <path d="M 518 380 A 142 142 0 0 1 282 380" stroke="#C39A19" stroke-width="11" opacity="0.78"/>
+    <path d="M 264 340 A 142 142 0 0 1 374 160" stroke="#5A8EAD" stroke-width="11" opacity="0.72"/>
+
+    <!-- Three luminous nodes: Father (top-right), Son (bottom-right), Holy Spirit (bottom-left) -->
+    <circle cx="485" cy="184" r="24" fill="#F3CE68" opacity="0.82"/>
+    <circle cx="515" cy="392" r="24" fill="#D98338" opacity="0.72"/>
+    <circle cx="285" cy="392" r="24" fill="#6E9EBA" opacity="0.72"/>
+  </g>
+
+  <!-- Center: Monachus (the unified one at the heart of the divine dance) -->
+  <g filter="url(#wc-soft30)">
+    <circle cx="400" cy="264" r="13" fill="#5A4A36" opacity="0.88"/>
+    <path d="M 400 278 L 400 326 M 374 294 Q 400 282 426 294 M 400 326 L 382 356 M 400 326 L 418 356" fill="none" stroke="#5A4A36" stroke-width="3.8" stroke-linecap="round" opacity="0.88"/>
+  </g>
+</svg>
