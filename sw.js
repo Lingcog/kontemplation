@@ -1,4 +1,4 @@
-const CACHE_NAME = "ooow-chants-v27";
+const CACHE_NAME = "ooow-chants-v28";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,6 +9,7 @@ const ASSETS = [
   "./data/logia-cards.js",
   "./data/bibliography.js",
   "./data/biblio-cards.js",
+  "./assets/biblio/monk-of-the-west-non-dualism.jpg",
   "./assets/logo-gold.png",
   "./assets/app-icon-180.png",
   "./assets/app-icon-192.png",
