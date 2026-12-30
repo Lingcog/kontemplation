@@ -4,20 +4,21 @@
   "description": "Spirituel app med sange, vekselsange, ikoner, Thomasevangeliet-studier og bibliografi",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#FBF6EE",
-  "theme_color": "#C39A19",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "lang": "da",
   "icons": [
     {
-      "src": "./assets/favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "src": "./assets/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "./assets/logo-gold.png",
-      "sizes": "700x199",
+      "src": "./assets/app-icon-512.png",
+      "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
