@@ -812,13 +812,13 @@ export const LOGIA_CARDS = {
         number: 16,
         title: "Logion 16 — Konflikt, vertikal reorientering & indre kosmos",
         subtitle: "13/8 · At være i verden uden at blive dikteret af den",
-        image: "/assets/studies/logion-16-watercolor.svg",
+        image: "/assets/studies/logion-16-watercolor.jpg",
         hotspots: [
           {
             id: "l16-ego",
             label: "Ego & stabilitet",
-            x: 18,
-            y: 38,
+            x: 22,
+            y: 40,
             title: "Ego'ets kasse — stabilitet & bekvemmelighed",
             body: `• Isoleret · anderledes · adskilt.
 • Stabilitet / ego bygget på bekvemmelighed, magt og fornøjelser.`,
@@ -826,7 +826,7 @@ export const LOGIA_CARDS = {
           {
             id: "l16-chaos",
             label: "Kaos som redskab",
-            x: 37,
+            x: 33,
             y: 42,
             title: "Kaos bliver et redskab (sværd, ild & gnosis)",
             body: `• Udvide grænser · bryde bånd · gnosis.
@@ -835,8 +835,8 @@ export const LOGIA_CARDS = {
           {
             id: "l16-vertical",
             label: "Vertikal reorientering",
-            x: 51,
-            y: 24,
+            x: 50,
+            y: 26,
             title: "Reorientering — det vertikale (»Guds rige«)",
             body: `• Blikket rettes opad mod den vertikale akse: Guds rige.
 • Nye værdier træder i stedet for ubevidste ydre krav.`,
@@ -844,8 +844,8 @@ export const LOGIA_CARDS = {
           {
             id: "l16-layers",
             label: "Lag i dit indre kosmos",
-            x: 77,
-            y: 67,
+            x: 76,
+            y: 76,
             title: "Lag i dit indre kosmos (forventninger & scripts)",
             body: `• Seks lag indefra og ud: Ego → Husstand → Familie → Samfund → Nation → Jorden.
 • Integrerer energien fra disse sfærer (fra det indre, gennem ild).`,
@@ -853,7 +853,7 @@ export const LOGIA_CARDS = {
           {
             id: "l16-wisdom",
             label: "Visdom & hverdag (13/8)",
-            x: 20,
+            x: 22,
             y: 77,
             title: "Visdom (skelneevne) & mål i hverdagen (den 13/8)",
             body: `• Visdom (skelneevne): Viden · Dømmekraft · Kamp-aktion.
@@ -874,21 +874,21 @@ export const LOGIA_CARDS = {
         number: 17,
         title: "Logion 17 — Viden ud over sanserne",
         subtitle: "Højere selv, sjælens sfærer og guiden der dukker op",
-        image: "/assets/studies/logion-17-watercolor.svg",
+        image: "/assets/studies/logion-17-watercolor.jpg",
         hotspots: [
           {
             id: "l17-higher",
             label: "Højere selv & sfærer",
             x: 50,
-            y: 22,
+            y: 24,
             title: "Højere selv · Sfærer · Guds rige",
             body: `• Viden ud over sanserne: højere sfærer og Guds rige åbner sig over det sanselige.`,
           },
           {
             id: "l17-soul",
             label: "Til rådighed for sjælen",
-            x: 22,
-            y: 69,
+            x: 21,
+            y: 67,
             title: "Det er til rådighed for sjælen",
             body: `• Det, øjet ikke har set og øret ikke har hørt, er til rådighed for sjælen gennem hjertet.`,
           },
@@ -896,14 +896,14 @@ export const LOGIA_CARDS = {
             id: "l17-one",
             label: "Når du er blevet én",
             x: 50,
-            y: 74,
+            y: 75,
             title: "Lavere selv → »Når du er blevet én«",
             body: `• Når lavere og højere selv forenes og du er blevet én, åbnes det indre syn.`,
           },
           {
             id: "l17-past",
             label: "Sjælens fortid",
-            x: 71,
+            x: 66,
             y: 42,
             title: "Forstår sin fortid som sjæl",
             body: `• Fra dette højere perspektiv forstår man sin egen historie og fortid som sjæl.`,
@@ -911,8 +911,8 @@ export const LOGIA_CARDS = {
           {
             id: "l17-guide",
             label: "Reorientering & Guide",
-            x: 81,
-            y: 68,
+            x: 80,
+            y: 67,
             title: "Reorientering — (Guide) dukker op",
             body: `• Gennem reorientering dukker en indre guide op og leder vejen videre.`,
           },
@@ -929,15 +929,15 @@ export const LOGIA_CARDS = {
         number: 18,
         title: "Logion 18 — Begyndelsen, Kilden & ikke smage døden",
         subtitle: "Gnosis om oprindelse og enden, Imago Dei og reorientering gennem konflikt",
-        image: "/assets/studies/logion-18-watercolor.svg",
+        image: "/assets/studies/logion-18-watercolor.jpg",
         originalSketchUrl: "/assets/studies/logion-18-19-original-skitse.jpg",
         originalSketchTitle: "Original notesbogsskitse — Logion 18 & 19",
         hotspots: [
           {
             id: "l18-source",
             label: "Kilde (kredsløbet)",
-            x: 29,
-            y: 27,
+            x: 30,
+            y: 33,
             title: "Kilden — hvor begyndelsen er, der vil enden være",
             body: `• Kredsløbet vender tilbage til Kilden.
 • Den, der står i begyndelsen, kender også enden.`,
@@ -945,8 +945,8 @@ export const LOGIA_CARDS = {
           {
             id: "l18-reorient",
             label: "Reorientering & Imago Dei",
-            x: 56,
-            y: 28,
+            x: 60,
+            y: 26,
             title: "Reorientering · Imago Dei · Logion 1",
             body: `• Gnosis om oprindelse og enden.
 • Forbundet med Logion 1: »ikke smage døden«.
@@ -956,15 +956,15 @@ export const LOGIA_CARDS = {
             id: "l18-conflict",
             label: "Krig · Sværd · Konflikt",
             x: 82,
-            y: 57,
+            y: 55,
             title: "Krig · Sværd · Konflikt",
             body: `• Ydre og indre konflikt, krig og sværd fungerer som modstand, der driver cirklen tilbage mod reorientering og Kilden.`,
           },
           {
             id: "l18-questions",
             label: "Spørgsmål om begyndelsen",
-            x: 23,
-            y: 78,
+            x: 21,
+            y: 77,
             title: "Spørgsmål om begyndelsen",
             body: `• Forbundet med astrologi?
 • Fra Gud af Gud, skabt.
@@ -984,7 +984,7 @@ export const LOGIA_CARDS = {
         number: 19,
         title: "Logion 19 — Riget, Paradis & mysteriernes materielle porte",
         subtitle: "Åndelig genesis, de 5 træer, stenene og materialiseringens tal (4–8)",
-        image: "/assets/studies/logion-19-watercolor.svg",
+        image: "/assets/studies/logion-19-watercolor.jpg",
         originalSketchUrl: "/assets/studies/logion-18-19-original-skitse.jpg",
         originalSketchTitle: "Original notesbogsskitse — Logion 18 & 19",
         hotspots: [
@@ -1009,8 +1009,8 @@ export const LOGIA_CARDS = {
           {
             id: "l19-blessed",
             label: "Begyndelsen → Velsignet",
-            x: 30,
-            y: 40,
+            x: 42,
+            y: 38,
             title: "Begyndelsen → Velsignet (Epifani)",
             body: `• Begyndelsen:
   1) Forstår oprindelsen
@@ -1024,7 +1024,7 @@ export const LOGIA_CARDS = {
             id: "l19-stone",
             label: "Fysisk manifestation (Sten)",
             x: 50,
-            y: 83,
+            y: 84,
             title: "Fysisk manifestation — Sten (»mysteriernes materielle porte«)",
             body: `• Levende entiteter der får alt til at manifestere sig — grundlaget for al eksistens.
 • Lytter — »tager det ind«: vi ser det guddommelige budskab åbenbaret til os.
@@ -1033,8 +1033,8 @@ export const LOGIA_CARDS = {
           {
             id: "l19-tarot",
             label: "Tarot-tal 4–8 (Materialisering)",
-            x: 83,
-            y: 81,
+            x: 80,
+            y: 77,
             title: "Tarot-tal / Sefirot — Starten på materialisering",
             body: `• 4 (Chesed) — Jupiter □: Tingene bliver lagt fast, første form
 • 5 (Gevurah) — Mars: Bevægelse til støtte for stoffet, storm
@@ -1055,31 +1055,31 @@ export const LOGIA_CARDS = {
         number: 20,
         title: "Logion 20 — Sennepsfrøet: fra det begrænsede til det grænseløse",
         subtitle: "Hjertets udspringsted, forestillingens vækst og bevidsthedens skala",
-        image: "/assets/studies/logion-20-watercolor.svg",
+        image: "/assets/studies/logion-20-watercolor.jpg",
         originalSketchUrl: "/assets/studies/logion-20-21-original-skitse.jpg",
         originalSketchTitle: "Original notesbogsskitse — Logion 20 & 21",
         hotspots: [
           {
             id: "l20-boundless",
             label: "Det grænseløse",
-            x: 52,
-            y: 18,
+            x: 60,
+            y: 14,
             title: "Det grænseløse & Det umanifesterede",
             body: `• Trækronen strækker sig ind i det grænseløse og det umanifesterede — over det synlige.`,
           },
           {
             id: "l20-growth",
             label: "Vækst (Ånden) & Dimensioner",
-            x: 62,
-            y: 40,
+            x: 61,
+            y: 38,
             title: "Det manifesterede — Vækst (Ånden) & Flatland",
             body: `• Fra det mest begrænsede (frøet) vokser Ånden gennem nye dimensioner (væsner / »Flatland«) ind i det manifesterede.`,
           },
           {
             id: "l20-seed",
             label: "Sædekorn & jordbund",
-            x: 21,
-            y: 50,
+            x: 19,
+            y: 57,
             title: "Sædekorn sås — at berede jordbunden",
             body: `• Øjeblikket, hvor en forestilling / antagelse antages at være virkelig.
 • Høst: hvordan forestillingen materialiserer sig i verden.
@@ -1088,8 +1088,8 @@ export const LOGIA_CARDS = {
           {
             id: "l20-heart",
             label: "Hjertet & Rødderne",
-            x: 39,
-            y: 68,
+            x: 47,
+            y: 73,
             title: "Udspringsted: Hjertet & Rødderne (Kilden)",
             body: `• Rødderne forankret i Kilden og det manifesterede.
 • Hjertet er selve udspringstedet for væksten.`,
@@ -1097,8 +1097,8 @@ export const LOGIA_CARDS = {
           {
             id: "l20-center",
             label: "Personligt ↔ Kosmisk",
-            x: 52,
-            y: 90,
+            x: 61,
+            y: 89,
             title: "Indre midtpunkt & Neville Goddard (Seedtime and Harvest)",
             body: `• Indre midtpunkt: Personligt ↔ Kosmisk.
 • Neville Goddard: »At every moment in time, man stands upon the eternal scale of meaning. The significance of an object or event for the individual is a direct index to the level of his consciousness.«`,
@@ -1116,15 +1116,15 @@ export const LOGIA_CARDS = {
         number: 21,
         title: "Logion 21 — »The Field«: årvågenhed, afkald & Kairos",
         subtitle: "At give marken tilbage, beskytte husets indre skatte og gribe det rette øjeblik",
-        image: "/assets/studies/logion-21-watercolor.svg",
+        image: "/assets/studies/logion-21-watercolor.jpg",
         originalSketchUrl: "/assets/studies/logion-20-21-original-skitse.jpg",
         originalSketchTitle: "Original notesbogsskitse — Logion 20 & 21",
         hotspots: [
           {
             id: "l21-field",
             label: "»The Field« & Afkald",
-            x: 18,
-            y: 56,
+            x: 22,
+            y: 53,
             title: "»Herrer« · Nøgne · Afkald (Kosmos)",
             body: `• »Herrer« — »Døden«? »Erkendelse«?
 • Giver jorden tilbage: nøgne, afkald i Kosmos.
@@ -1133,15 +1133,15 @@ export const LOGIA_CARDS = {
           {
             id: "l21-thieves",
             label: "Stjæle ubemærket",
-            x: 47,
-            y: 24,
+            x: 55,
+            y: 40,
             title: "Kriminelle væsner — stjæle ubemærket",
             body: `• Ubevidste kræfter eller forstyrrelser, der kan bryde ind og stjæle ubemærket, hvis vi ikke er årvågne.`,
           },
           {
             id: "l21-house",
             label: "Huset & Ejendele",
-            x: 51,
+            x: 50,
             y: 52,
             title: "Huset & ejendele — hvordan beskytter vi os?",
             body: `• Vær vågen og på vagt om dit indre hus, så intet væsentligt går tabt.`,
@@ -1149,16 +1149,16 @@ export const LOGIA_CARDS = {
           {
             id: "l21-kairos",
             label: "Kairos (rette øjeblik)",
-            x: 84,
-            y: 50,
+            x: 80,
+            y: 58,
             title: "Kairos — det rette øjeblik i tiden",
             body: `• Når frugten er moden, kommer man hurtigt med seglen — Kairos: det rette, modne øjeblik i tiden.`,
           },
           {
             id: "l21-lamp",
             label: "Lampe, olie & skatte",
-            x: 51,
-            y: 83,
+            x: 50,
+            y: 82,
             title: "Hvad er det vigtigste, jeg er i besiddelse af? (Lampe & olie)",
             body: `• Liv / Kraft
 • Helligånd (Spiritus)
@@ -1178,12 +1178,11 @@ export const LOGIA_CARDS = {
     ],
   },
   "thomas-24-36": {
-    summaryTitle: "Logion 24–30 sammenfattende (lys-logia 24–36)",
+    summaryTitle: "Logion 24–34 sammenfattende (lys-logia 24–36)",
     summaryPoints: [
       "Logion 24–27: Et lys-væsen (»Topos«), beskytte næsten som dig selv, rense dit syn, sjæleføde og sabbatshvilen (kenosis).",
-      "Logion 28: Fra »denne verdens vin« og det liggende ego gennem metanoia til at stå vertikalt i det sande selv og kanalisere guddommelig energi ud.",
-      "Logion 29: Inkarnation — at stå vertikalt mellem Ånd og Legeme som en åben, modtagelig »tjener« (wuwei).",
-      "Logion 30: Monachus i centrum af den guddommelige dans (Faderen / Monad, Sønnen / Dyad, Helligånd / Triad) — relationel forbindelse i »JEG … ER«.",
+      "Logion 28–30: Metanoia og at stå vertikalt, inkarnation som åben »tjener« (wuwei), og Monachus i den treenige guddommelige dans (»JEG … ER«).",
+      "Logion 31–34 (Udsende visdom): At gennemskue indre blokeringer og hele andre (31), hjertet som en beskyttet by på toppen over indsatte programmer (32), at modtage det indre lys og tale fra tagene (33), og barmhjertighed/nåde med hjertets øjne over blinde vinkler (34).",
     ],
     originalSketchUrl: "/assets/studies/logion-24-27-original-skitse.jpg",
     originalSketchTitle: "Original notesbogsskitse — Logion 24–27",
@@ -1193,13 +1192,13 @@ export const LOGIA_CARDS = {
         number: 24,
         title: "Logion 24 — Et lys-væsen (»Topos«)",
         subtitle: "Logion 24 + 12 logia = 36 · Handler om hvordan vi er lys",
-        image: "/assets/studies/logion-24-watercolor.svg",
+        image: "/assets/studies/logion-24-watercolor.jpg",
         hotspots: [
           {
             id: "l24-topos",
             label: "»Topos« (indvendigt)",
-            x: 50,
-            y: 48,
+            x: 54,
+            y: 67,
             title: "»Topos« — det sted Jesus er indvendigt",
             body: `• »Topos«: det indre sted, hvor Jesus er — dér lyset skinner ud fra.`,
           },
@@ -1207,7 +1206,7 @@ export const LOGIA_CARDS = {
             id: "l24-being",
             label: "Et lys-væsen",
             x: 50,
-            y: 24,
+            y: 26,
             title: "Et lys-væsen — vores ultimative endemål",
             body: `• At blive et lys-væsen er vores ultimative endemål.
 • Logion 24 indleder serien på 12 logia frem til Logion 36 om, hvordan vi er og udsender lys.`,
@@ -1215,24 +1214,24 @@ export const LOGIA_CARDS = {
           {
             id: "l24-darkness",
             label: "Mørke (indre tilstand)",
-            x: 64,
-            y: 40,
+            x: 16,
+            y: 60,
             title: "Mørke — en indre tilstand",
             body: `• Mørke er ikke blot noget ydre, men en indre tilstand — dér hvor lyset endnu ikke får lov at skinne igennem.`,
           },
           {
             id: "l24-surroundings",
             label: "Oplyser omgivelserne",
-            x: 78,
-            y: 58,
+            x: 82,
+            y: 54,
             title: "Der hvor Jesus er — oplyser omgivelserne",
             body: `• Når lyset skinner ud indefra, oplyser det naturligt hele omgivelserne omkring os.`,
           },
           {
             id: "l24-fruit",
             label: "Åndens frugt",
-            x: 20,
-            y: 68,
+            x: 31,
+            y: 84,
             title: "Åndens frugt",
             body: `• Det udstrålende lys viser sig konkret som Åndens frugt i verden.`,
           },
@@ -1249,13 +1248,13 @@ export const LOGIA_CARDS = {
         number: "25–27",
         title: "Logion 25, 26 & 27 — Beskytte, rense sit syn & Sabbatshvilen",
         subtitle: "»Næsten er dig«, at fjerne fordomme, sjæleføde og kenosis",
-        image: "/assets/studies/logion-25-27-watercolor.svg",
+        image: "/assets/studies/logion-25-27-watercolor.jpg",
         hotspots: [
           {
             id: "l25-neighbor",
             label: "25: »Næsten er dig«",
-            x: 18,
-            y: 48,
+            x: 20,
+            y: 55,
             title: "Logion 25 — Du ser en fare: Beskytte (»Næsten er dig«)",
             body: `• Du ser en fare → reager »hurtigt« for at beskytte.
 • »Næsten er dig« — at våge over sin bror som over sin egen øjesten og sjæl.`,
@@ -1264,7 +1263,7 @@ export const LOGIA_CARDS = {
             id: "l26-vision",
             label: "26: Rens dit syn",
             x: 50,
-            y: 41,
+            y: 42,
             title: "Logion 26 — Hvad ser du? Rens dit syn",
             body: `• Projekterer du ud?
 • Fordom & forudindtagethed → Fjern det!
@@ -1273,8 +1272,8 @@ export const LOGIA_CARDS = {
           {
             id: "l27-soulfood",
             label: "27: Sjæleføde (5 kilder)",
-            x: 80,
-            y: 25,
+            x: 81,
+            y: 31,
             title: "Logion 27 — Sjæleføde (5 nærende kilder)",
             body: `1) Menneskeligt fællesskab
 2) Kærlighed
@@ -1286,7 +1285,7 @@ export const LOGIA_CARDS = {
             id: "l27-sabbath",
             label: "27: Sabbatshvilen & Kenosis",
             x: 81,
-            y: 58,
+            y: 61,
             title: "Falske selv (kosmos) vs. Sabbatshvilen (Guds rige)",
             body: `• Falske selv (eksisterer i kosmos / »mad«): Succes · Selvhævdende · Aktivitet (fyld ikke sindet med programmeret bras).
 • Sabbatshvilen & Guds rige:
@@ -1316,15 +1315,15 @@ export const LOGIA_CARDS = {
         number: 28,
         title: "Logion 28 — Denne verdens vin, Metanoia & at stå vertikalt",
         subtitle: "Fra beruselse og liggende ego til det sande selv, der kanaliserer guddommelig energi",
-        image: "/assets/studies/logion-28-watercolor.svg",
+        image: "/assets/studies/logion-28-watercolor.jpg",
         originalSketchUrl: "/assets/studies/logion-28-30-original-skitse.jpg",
         originalSketchTitle: "Original notesbogsskitse — Logion 28–30",
         hotspots: [
           {
             id: "l28-wine",
             label: "Denne verdens vin",
-            x: 24,
-            y: 38,
+            x: 20,
+            y: 32,
             title: "Denne verdens vin — blind & beruset (vs. faste / vågen)",
             body: `• Overgang fra Logion 27: Faste · åbne · vågen ↔ blind & beruset.
 • Denne verdens vin:
@@ -1337,15 +1336,15 @@ export const LOGIA_CARDS = {
             id: "l28-ego",
             label: "Liggende ego",
             x: 50,
-            y: 46,
+            y: 48,
             title: "Ego (horisontalt / liggende)",
             body: `• Beruset af verdens vin ligger egoet passivt i det horisontale plan, før opvågningen (metanoia) sker.`,
           },
           {
             id: "l28-metanoia",
             label: "Metanoia & Sande selv",
-            x: 78,
-            y: 38,
+            x: 79,
+            y: 30,
             title: "Metanoia — Står vertikalt (Sande selv · Fulde af Gud)",
             body: `• Metanoia (sindelagsændring): at rejse sig og stå vertikalt.
 • Sande selv — fulde af Gud.
@@ -1354,8 +1353,8 @@ export const LOGIA_CARDS = {
           {
             id: "l28-heart",
             label: "Inderste af mennesket",
-            x: 78,
-            y: 54,
+            x: 79,
+            y: 50,
             title: "Inderste af mennesket (Hjertet)",
             body: `• Forvandlingen udspringer fra det inderste af mennesket — hjertet.`,
           },
@@ -1379,7 +1378,7 @@ export const LOGIA_CARDS = {
         number: 29,
         title: "Logion 29 — Inkarnation: Ånd, Legeme & Wuwei",
         subtitle: "At stå vertikalt som en åben, modtagelig »tjener« ledet af Ånden",
-        image: "/assets/studies/logion-29-watercolor.svg",
+        image: "/assets/studies/logion-29-watercolor.jpg",
         originalSketchUrl: "/assets/studies/logion-28-30-original-skitse.jpg",
         originalSketchTitle: "Original notesbogsskitse — Logion 28–30",
         hotspots: [
@@ -1387,14 +1386,14 @@ export const LOGIA_CARDS = {
             id: "l29-spirit",
             label: "Ånd",
             x: 50,
-            y: 27,
+            y: 24,
             title: "Ånd — det himmelske hvælv",
             body: `• Ånden hvælver sig over legemet i inkarnationens under.`,
           },
           {
             id: "l29-servant",
             label: "»Tjener«",
-            x: 26,
+            x: 23,
             y: 50,
             title: "»Tjener« — relationen mellem Ånd og Legeme",
             body: `• Mellem Ånd og Legeme opstår tjener-stillingen: det fysiske bliver et redskab og en beholder for Ånden.`,
@@ -1403,7 +1402,7 @@ export const LOGIA_CARDS = {
             id: "l29-wuwei",
             label: "Står vertikalt & Wuwei",
             x: 50,
-            y: 50,
+            y: 54,
             title: "Står vertikalt — »Modtagelig«, åben & Wuwei",
             body: `• Står vertikalt i mødet mellem Ånd og Legeme.
 • »Modtagelig«, åben.
@@ -1413,7 +1412,7 @@ export const LOGIA_CARDS = {
             id: "l29-body",
             label: "Legeme (Inkarnation)",
             x: 50,
-            y: 74,
+            y: 79,
             title: "Legeme — Inkarnation",
             body: `• Inkarnation: det store under, at så stor rigdom (Ånden) tager bolig i legemets skål.`,
           },
@@ -1429,7 +1428,7 @@ export const LOGIA_CARDS = {
         number: 30,
         title: "Logion 30 — Monachus, Guddommelig dans & »JEG … ER«",
         subtitle: "Monad, Dyad, Triad — relationel forbindelse i Treenigheden",
-        image: "/assets/studies/logion-30-watercolor.svg",
+        image: "/assets/studies/logion-30-watercolor.jpg",
         originalSketchUrl: "/assets/studies/logion-28-30-original-skitse.jpg",
         originalSketchTitle: "Original notesbogsskitse — Logion 28–30",
         hotspots: [
@@ -1437,38 +1436,38 @@ export const LOGIA_CARDS = {
             id: "l30-monachus",
             label: "Monachus (centrum)",
             x: 50,
-            y: 49,
+            y: 50,
             title: "Monachus — den ene i relationens midte",
             body: `• Monachus (den ene / samlede) står ikke isoleret, men midt i en levende relationel forbindelse.`,
           },
           {
             id: "l30-father",
             label: "Faderen (Monad)",
-            x: 61,
-            y: 31,
+            x: 64,
+            y: 23,
             title: "Faderen — Monad (1)",
             body: `• Monad: den udelelige enhed og kilde — Faderen.`,
           },
           {
             id: "l30-son",
             label: "Sønnen (2 Dyad)",
-            x: 64,
-            y: 65,
+            x: 70,
+            y: 70,
             title: "Sønnen — 2 Dyad",
             body: `• Dyad (2): relationens og manifestationens bevægelse — Sønnen.`,
           },
           {
             id: "l30-spirit",
             label: "Helligånd (Triad)",
-            x: 36,
-            y: 65,
+            x: 30,
+            y: 70,
             title: "Helligånd — Triad (3)",
             body: `• Triad (3): den levende kærligheds- og forbindelseskraft — Helligånden.`,
           },
           {
             id: "l30-iam",
             label: "»JEG … ER« & Guddommelig dans",
-            x: 16,
+            x: 12,
             y: 50,
             title: "»JEG … ER« — Guddommelig dans (relationel forbindelse)",
             body: `• Gennem hele kredsløbet klinger »JEG … ER« som en relation.
@@ -1479,6 +1478,133 @@ export const LOGIA_CARDS = {
           "Monachus står i midten af den treenige bevægelse: Faderen (Monad), Sønnen (2 Dyad) og Helligånd (Triad).",
           "Tværs gennem cirklen løber relationen »JEG … ER«.",
           "Kernen i Logion 30: Guddommelig dans — en levende, relationel forbindelse.",
+        ],
+      },
+      {
+        id: "logion-31-32",
+        number: "31–32",
+        title: "Logion 31 & 32 — Healer, Udsende visdom & By på toppen",
+        subtitle: "Indre blokeringer og projektioner (31) samt hjertet som beskyttet fæstning over indsatte programmer (32)",
+        image: "/assets/studies/logion-31-32-watercolor.jpg",
+        originalSketchUrl: "/assets/studies/logion-31-34-original-skitse.jpg",
+        originalSketchTitle: "Original notesbogsskitse — Logion 31–34",
+        hotspots: [
+          {
+            id: "l31-mirror",
+            label: "31: Projektion & blokering",
+            x: 15,
+            y: 49,
+            title: "Logion 31 — Findes hindringen i os selv?",
+            body: `• Er de virkelig en hindring, eller findes hindringen i os selv?
+• Vi projicerer ud på andre.
+• Indre blokering? Et såret minde?`,
+          },
+          {
+            id: "l31-healer",
+            label: "31: Healer (lilla bro)",
+            x: 33,
+            y: 52,
+            title: "Healer — broen til visdom",
+            body: `• Få andre til at tro på sig selv
+• Skabe nysgerrighed
+• Åbne for alternative synsvinkler`,
+          },
+          {
+            id: "l31-wisdom",
+            label: "Udsende visdom",
+            x: 50,
+            y: 52,
+            title: "Udsende visdom (sidens centrum)",
+            body: `• Det lysende centrum, som både Logion 31, 32, 33 og 34 udspringer fra og peger ind imod: at udsende visdom og lys i verden.`,
+          },
+          {
+            id: "l32-city",
+            label: "32: By på toppen (Hjertet)",
+            x: 77,
+            y: 34,
+            title: "Logion 32 — By på toppen: Hjertet skal beskyttes",
+            body: `• Synlig · Transcendens · Fæstning.
+• By på toppen — hjertet skal beskyttes og holdes højt og klart.`,
+          },
+          {
+            id: "l32-programs",
+            label: "32: Indsatte programmer",
+            x: 77,
+            y: 56,
+            title: "Kræfter, kosmos & indsatte programmer",
+            body: `• Under bjerget virker kræfter og kosmos — samt indsatte programmer fra:
+  - Barndom
+  - Socialisering
+  - Samfund`,
+          },
+        ],
+        notes: [
+          "Logion 31: Er andre virkelig en hindring, eller ligger hindringen i os selv (projektioner, indre blokering, et såret minde)?",
+          "Healer-vejen: Få andre til at tro på sig selv, skabe nysgerrighed og åbne for alternative synsvinkler → Udsende visdom.",
+          "Logion 32: By på toppen — synlig fæstning og transcendens, hvor hjertet skal beskyttes.",
+          "Under bjerget virker kosmos' kræfter og indsatte programmer fra barndom, socialisering og samfund.",
+        ],
+      },
+      {
+        id: "logion-33-34",
+        number: "33–34",
+        title: "Logion 33 & 34 — Indre lys, Barmhjertighed & Hjertets øjne",
+        subtitle: "At modtage det indre lys og tale fra tagene (33) samt nåde og blinde vinkler (34)",
+        image: "/assets/studies/logion-33-34-watercolor.jpg",
+        originalSketchUrl: "/assets/studies/logion-31-34-original-skitse.jpg",
+        originalSketchTitle: "Original notesbogsskitse — Logion 31–34",
+        hotspots: [
+          {
+            id: "l33-conditions",
+            label: "33: Betingelser",
+            x: 66,
+            y: 35,
+            title: "Logion 33 — Betingelser for at tale fra tagene",
+            body: `• Indre styrke
+• Højere transcendens
+• Indre lytning`,
+          },
+          {
+            id: "l33-light",
+            label: "33: Modtage det indre lys",
+            x: 82,
+            y: 33,
+            title: "Modtage det indre lys & lysestagen",
+            body: `• At modtage det indre lys og sætte det højt på lysestagen, så det ikke gemmes bort, men lyser frit for alle.`,
+          },
+          {
+            id: "l34-mercy",
+            label: "34: Blindhed & Barmhjertighed",
+            x: 32,
+            y: 38,
+            title: "Logion 34 — Blindhed, drukkenskab & Barmhjertighed",
+            body: `• Blindhed og drukkenskab fører mod gruben.
+• Barmhjertighed & nåde: Vi kan blive nødt til at gribe ind.`,
+          },
+          {
+            id: "l34-blindspots",
+            label: "34: Hvor meget ser vi selv?",
+            x: 33,
+            y: 61,
+            title: "Hvor meget ser vi selv?",
+            body: `• Blinde vinkler
+• Skyggesider
+• Automatiske reaktioner`,
+          },
+          {
+            id: "l34-hearteyes",
+            label: "34: Hjertets øjne",
+            x: 33,
+            y: 74,
+            title: "Hjertets øjne?",
+            body: `• Vejen ud af blindhed, skyggesider og automatiske reaktioner er at vågne til at se med hjertets øjne.`,
+          },
+        ],
+        notes: [
+          "Logion 33 — Betingelser for at modtage det indre lys og tale fra tagene: indre styrke, højere transcendens og indre lytning.",
+          "Logion 34: Blindhed og drukkenskab fører mod gruben — barmhjertighed og nåde betyder, at vi kan blive nødt til at gribe ind.",
+          "Selvransagelse: Hvor meget ser vi selv? (Blinde vinkler, skyggesider, automatiske reaktioner).",
+          "Nøglespørgsmål: Ser vi med hjertets øjne?",
         ],
       },
     ],
