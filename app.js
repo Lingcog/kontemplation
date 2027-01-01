@@ -7,6 +7,8 @@ import { PUBLIC_DOMAIN_LYRICS } from "./data/lyrics.js";
 import { LOGIA_CARDS } from "./data/logia-cards.js";
 import { BIBLIO_CATEGORIES, BIBLIOGRAPHY } from "./data/bibliography.js";
 import { BIBLIO_CARDS } from "./data/biblio-cards.js";
+import { DEFAULT_ALCHEMICAL_CANVAS } from "./data/alchemical-canvas.js";
+import { DEFAULT_PHILIP_MANDALA } from "./data/philip-mandala.js";
 
 // Base-sti: tom lokalt (http://localhost:5188), "/kontemplation" på GitHub Pages
 const BASE_PATH = window.location.pathname.startsWith("/kontemplation")
@@ -45,6 +47,8 @@ const CUSTOM_LYRICS_KEY = "ooow_custom_lyrics_v1";
 const STUDIES_KEY = "ooow_studies_v1";
 const THOMAS_CIRCLE_KEY = "ooow_thomas_circle_v1";
 const BIBLIO_NOTES_KEY = "ooow_biblio_notes_v1";
+const ALCHEMICAL_CANVAS_KEY = "ooow_alchemical_canvas_v1";
+const PHILIP_MANDALA_KEY = "ooow_philip_mandala_v1";
 
 const DEFAULT_THOMAS_THEMES = [
   {
@@ -108,6 +112,60 @@ const DEFAULT_THOMAS_THEMES = [
     color: "#D4A71C",
     title: "At udsende lys som Jesu disciple",
     notes: "• Hvordan vi bør udsende lys som Jesu disciple",
+  },
+  {
+    id: "thomas-35-40",
+    from: 35,
+    to: 40,
+    color: "#3F6B4E",
+    title: "Ego, selverkendelse & nøglen til den indre rejse",
+    notes:
+      "• Logion 35: Binde ondskabens hånd → modstand genererer energi og tvinger os til aktion\n• Logion 36–37: Egoets skal vs. Selvet — træde på ego, aflægge skyld og skam (Kristi billede)\n• Logion 38: Naturlig cyklus — afstanden får os til at søge nær\n• Logion 39–40: Nøglen (Duen + Slangen = non-dualitet) fører ind til Centrum på den esoteriske indre rejse",
+  },
+  {
+    id: "thomas-41-44",
+    from: 41,
+    to: 44,
+    color: "#6E4B8A",
+    title: "Dualisme, kenosis & Åndens livskraft (Viriditas)",
+    notes:
+      "• Logion 41–42: Mindre ego ↓, mere Selv ↑ — alt er i forandring, tilknyt dig ikke (kenosis)\n• »Bliv mere af dig selv, efterhånden som du vandrer afsted«\n• Logion 44: Vintræet — Faderen (Kilden), Sønnen (manifestation) & Ånden (Viriditas)\n• Dualisme fornægter forbindelsen mellem menneske og Gud — man holder døren låst indefra",
+  },
+  {
+    id: "thomas-45-47",
+    from: 45,
+    to: 47,
+    color: "#B85A3A",
+    title: "Frugt, barnesind & enhed gennem valg",
+    notes:
+      "• Logion 45: Druer fra vintræ (liv) vs. tidsler (død) — bringe skatte frem fra hjertets kerneværdi & alkymi\n• Logion 46: Johannes Døbers indstilling, metanoia, barnesind & anden dåb → Guds rige fuld af undere\n• Logion 47: Dualitet som grundlag for enhed — valg, skelneevne, ikke-tilknytning, selvtømning → samme realitet",
+  },
+  {
+    id: "thomas-48-50",
+    from: 48,
+    to: 50,
+    color: "#2F6F8F",
+    title: "Fredsstiftelse, at blive ét & Lysets løsenord",
+    notes:
+      "• Logion 48: Fredsstifter — når egoet sænkes (↓), forvandles konflikt til fred, væren (↑) og koncentreret energi\n• Logion 49: At blive ét (forene modsætninger) giver adgang til Riget — nedstigning i verden & opstigning/tilbagevenden\n• Logion 50: Lysets kilde, Image & Icon (Paradis) — løsenordet er bevægelse og hvile på samme tid",
+  },
+  {
+    id: "thomas-51-56",
+    from: 51,
+    to: 56,
+    color: "#4A5D8F",
+    title: "Nuet, hjertets omskærelse & åndelig fattigdom",
+    notes:
+      "• Logion 51–53: Fortid (profeter) og fremtid (hvile) samles i Nuet — bevidsthed, hjertets omskærelse & Jesus som indre lærer\n• Logion 54: Åndelig fattigdom — indre længsel, sensitivitet og modtagelighed for Ånden (vs. bedøvet/fuld)\n• Logion 55–56: Give slip på socialisering (familie) og ydre Kosmos (illusion) — uden Kilden dør vitaliteten",
+  },
+  {
+    id: "thomas-57-61",
+    from: 57,
+    to: 61,
+    color: "#8E6B38",
+    title: "Hvede & ukrudt, nærvær i Nuet & enhedens opfattelse",
+    notes:
+      "• Logion 57: Hvede & ukrudt (projektioner?) — »Lad det være« indtil afslutningen af en kurs\n• Logion 58: Problemer & vanskeligheder mødt åbent og accepterende fører til »Livet«, vækkelse & mere bevidsthed\n• Logion 59: Lær Guds nærvær her i NU (først føle → forlænge koncentration) før dødens port\n• Logion 60–61: Samme virkelighed, forskellig opfattelse — fragmenteret ego (»spist«) vs. lys & enhed (Dig + Mig = Dig)",
   },
   {
     id: "thomas-73-75",
@@ -1095,7 +1153,11 @@ function slugifyDa(str) {
 
 function loadStudiesData() {
   const fallback = {
-    tabs: [{ id: "thomasevangeliet", name: "Thomasevangeliet" }],
+    tabs: [
+      { id: "thomasevangeliet", name: "Thomasevangeliet" },
+      { id: "filipsevangeliet", name: "Filipsevangeliet" },
+      { id: "alkymisk-kort", name: "Alkymisk kort" },
+    ],
     notes: [],
   };
   try {
@@ -1107,6 +1169,20 @@ function loadStudiesData() {
     }
     if (!parsed.tabs.some((t) => t.id === "thomasevangeliet")) {
       parsed.tabs.unshift({ id: "thomasevangeliet", name: "Thomasevangeliet" });
+    }
+    if (!parsed.tabs.some((t) => t.id === "filipsevangeliet")) {
+      const thomasIdx = parsed.tabs.findIndex((t) => t.id === "thomasevangeliet");
+      parsed.tabs.splice(thomasIdx + 1, 0, {
+        id: "filipsevangeliet",
+        name: "Filipsevangeliet",
+      });
+    }
+    if (!parsed.tabs.some((t) => t.id === "alkymisk-kort")) {
+      const philipIdx = parsed.tabs.findIndex((t) => t.id === "filipsevangeliet");
+      parsed.tabs.splice(philipIdx + 1, 0, {
+        id: "alkymisk-kort",
+        name: "Alkymisk kort",
+      });
     }
     return {
       tabs: parsed.tabs,
@@ -1609,8 +1685,28 @@ function saveThomasThemes() {
 
 function toggleThomasCircleVisibility() {
   const sec = document.getElementById("thomas-circle-section");
-  if (!sec) return;
-  sec.classList.toggle("hidden", studiesState.activeTabId !== "thomasevangeliet");
+  if (sec) {
+    sec.classList.toggle("hidden", studiesState.activeTabId !== "thomasevangeliet");
+  }
+  const alcSec = document.getElementById("alchemical-canvas-section");
+  if (alcSec) {
+    const showAlc = studiesState.activeTabId === "alkymisk-kort";
+    alcSec.classList.toggle("hidden", !showAlc);
+    if (showAlc) {
+      renderAlchemicalCanvas();
+      if (!alcState.hasFittedOnce) {
+        requestAnimationFrame(() => fitAlchemicalCanvas());
+      }
+    }
+  }
+  const philipSec = document.getElementById("philip-mandala-section");
+  if (philipSec) {
+    const showPhilip = studiesState.activeTabId === "filipsevangeliet";
+    philipSec.classList.toggle("hidden", !showPhilip);
+    if (showPhilip) {
+      renderPhilipMandala();
+    }
+  }
 }
 
 function logionAngle(n) {
@@ -2153,8 +2249,17 @@ const biblioState = {
   onlyRead: false,
   activeSlug: null,
   draftImage: "",
+  editingChapterId: null,
+  draftChapterImage: "",
   notesMap: loadBiblioNotes(),
 };
+
+function getBookChapters(slug) {
+  const custom = biblioState.notesMap[slug]?.chapters;
+  if (Array.isArray(custom)) return custom;
+  const preset = BIBLIO_CARDS[slug]?.chapters;
+  return Array.isArray(preset) ? preset.map((c) => ({ ...c })) : [];
+}
 
 function saveBiblioNotes() {
   try {
@@ -2168,8 +2273,10 @@ function saveBiblioNotes() {
 function hasBiblioContent(slug) {
   const entry = biblioState.notesMap[slug];
   const hasCard = Boolean(BIBLIO_CARDS[slug]?.cards?.length);
+  const hasChapters = getBookChapters(slug).length > 0;
   return Boolean(
     hasCard ||
+      hasChapters ||
       (entry &&
         ((entry.notes && entry.notes.trim()) ||
           (entry.quotes && entry.quotes.trim()) ||
@@ -2579,6 +2686,10 @@ function renderBiblioDetail(book, { showEditor = false, statusMsg = "" } = {}) {
     pack: BIBLIO_CARDS[book.slug],
   });
 
+  // Render kapiteloversigt
+  closeBiblioChapterForm();
+  renderBiblioChapters(book);
+
   if (displayWrap) displayWrap.classList.toggle("hidden", showEditor);
   if (editorForm) editorForm.classList.toggle("hidden", !showEditor);
 
@@ -2612,6 +2723,130 @@ function renderBiblioDetail(book, { showEditor = false, statusMsg = "" } = {}) {
   }
 
   if (statusEl) statusEl.textContent = statusMsg;
+}
+
+function renderBiblioChapters(book) {
+  const list = document.getElementById("biblio-chapters-list");
+  if (!list) return;
+  const chapters = getBookChapters(book.slug);
+
+  if (chapters.length === 0) {
+    list.innerHTML = `
+      <p class="page-desc" style="font-size:0.9rem;">
+        Ingen kapitler oprettet endnu. Klik <strong>+ Tilføj kapitel</strong> for at opbygge en kapiteloversigt med noter og diagrammer (ligesom i <code>@thomas</code>).
+      </p>
+    `;
+    return;
+  }
+
+  list.innerHTML = chapters
+    .map(
+      (ch) => `
+      <article class="biblio-chapter-card">
+        <div class="biblio-chapter-head">
+          <div class="biblio-chapter-title-wrap">
+            <span class="badge badge-lang">${escapeHtml(ch.number || "Kapitel")}</span>
+            <h3 class="biblio-chapter-title">${escapeHtml(ch.title)}</h3>
+          </div>
+          <div class="study-note-actions">
+            <button type="button" class="link-btn" data-edit-chapter="${escapeHtml(ch.id)}">Redigér</button>
+            <button type="button" class="link-btn" data-delete-chapter="${escapeHtml(ch.id)}">Slet</button>
+          </div>
+        </div>
+        ${
+          ch.image
+            ? `<div class="study-note-image-wrap">
+                <img src="${escapeHtml(withBase(ch.image))}" alt="${escapeHtml(ch.title)}" class="study-note-image" data-zoom-chapter="${escapeHtml(ch.id)}" />
+              </div>`
+            : ""
+        }
+        ${ch.notes ? `<p class="biblio-chapter-notes">${escapeHtml(ch.notes)}</p>` : ""}
+      </article>
+    `
+    )
+    .join("");
+
+  list.querySelectorAll("[data-edit-chapter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const ch = getBookChapters(book.slug).find(
+        (c) => c.id === btn.dataset.editChapter
+      );
+      if (ch) openBiblioChapterForm(ch);
+    });
+  });
+
+  list.querySelectorAll("[data-delete-chapter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!window.confirm("Vil du slette dette kapitel?")) return;
+      const cur = biblioState.notesMap[book.slug] || {};
+      const next = getBookChapters(book.slug).filter(
+        (c) => c.id !== btn.dataset.deleteChapter
+      );
+      biblioState.notesMap[book.slug] = {
+        ...cur,
+        chapters: next,
+        updatedAt: new Date().toISOString(),
+      };
+      saveBiblioNotes();
+      renderBibliography();
+      renderBiblioChapters(book);
+    });
+  });
+
+  list.querySelectorAll("[data-zoom-chapter]").forEach((img) => {
+    img.addEventListener("click", () => {
+      const ch = getBookChapters(book.slug).find(
+        (c) => c.id === img.dataset.zoomChapter
+      );
+      if (ch?.image) openLightboxWithImage(ch.image, `${ch.number} — ${ch.title}`);
+    });
+  });
+}
+
+function openBiblioChapterForm(existing = null) {
+  const form = document.getElementById("biblio-chapter-form");
+  const heading = document.getElementById("biblio-chapter-form-heading");
+  const numEl = document.getElementById("biblio-ch-num");
+  const titleEl = document.getElementById("biblio-ch-title");
+  const notesEl = document.getElementById("biblio-ch-notes");
+  const fileEl = document.getElementById("biblio-ch-image");
+  if (!form) return;
+
+  biblioState.editingChapterId = existing ? existing.id : null;
+  biblioState.draftChapterImage = existing?.image || "";
+
+  const nextNum = biblioState.activeSlug
+    ? getBookChapters(biblioState.activeSlug).length + 1
+    : 1;
+
+  if (heading) heading.textContent = existing ? "Redigér kapitel" : "Nyt kapitel";
+  if (numEl) numEl.value = existing?.number || `Kap. ${nextNum}`;
+  if (titleEl) titleEl.value = existing?.title || "";
+  if (notesEl) notesEl.value = existing?.notes || "";
+  if (fileEl) fileEl.value = "";
+
+  updateBiblioChapterPreview();
+  form.classList.remove("hidden");
+  titleEl?.focus();
+}
+
+function closeBiblioChapterForm() {
+  document.getElementById("biblio-chapter-form")?.classList.add("hidden");
+  biblioState.editingChapterId = null;
+  biblioState.draftChapterImage = "";
+}
+
+function updateBiblioChapterPreview() {
+  const wrap = document.getElementById("biblio-ch-preview-wrap");
+  const img = document.getElementById("biblio-ch-preview");
+  if (!wrap || !img) return;
+  if (biblioState.draftChapterImage) {
+    img.src = withBase(biblioState.draftChapterImage);
+    wrap.classList.remove("hidden");
+  } else {
+    img.src = "";
+    wrap.classList.add("hidden");
+  }
 }
 
 function updateBiblioEditorPreview() {
@@ -2702,6 +2937,89 @@ function initBibliography() {
     const book = BIBLIO_BY_SLUG[biblioState.activeSlug];
     if (book) renderBiblioDetail(book, { showEditor: true });
   });
+
+  document
+    .getElementById("biblio-add-chapter-btn")
+    ?.addEventListener("click", () => openBiblioChapterForm(null));
+
+  document
+    .getElementById("biblio-ch-cancel")
+    ?.addEventListener("click", closeBiblioChapterForm);
+
+  document
+    .getElementById("biblio-ch-image")
+    ?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        biblioState.draftChapterImage = await compressImageFile(file);
+        updateBiblioChapterPreview();
+      } catch {
+        // Ignorér ugyldig billedfil
+      }
+    });
+
+  document
+    .getElementById("biblio-ch-remove-img")
+    ?.addEventListener("click", () => {
+      biblioState.draftChapterImage = "";
+      const fileEl = document.getElementById("biblio-ch-image");
+      if (fileEl) fileEl.value = "";
+      updateBiblioChapterPreview();
+    });
+
+  document
+    .getElementById("biblio-chapter-form")
+    ?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const book = BIBLIO_BY_SLUG[biblioState.activeSlug];
+      if (!book) return;
+      const number = (
+        document.getElementById("biblio-ch-num")?.value || ""
+      ).trim();
+      const title = (
+        document.getElementById("biblio-ch-title")?.value || ""
+      ).trim();
+      const notes = (
+        document.getElementById("biblio-ch-notes")?.value || ""
+      ).trim();
+      if (!title) return;
+
+      const list = getBookChapters(book.slug);
+      if (biblioState.editingChapterId) {
+        const idx = list.findIndex((c) => c.id === biblioState.editingChapterId);
+        if (idx >= 0) {
+          list[idx] = {
+            ...list[idx],
+            number,
+            title,
+            notes,
+            image: biblioState.draftChapterImage,
+          };
+        }
+      } else {
+        list.push({
+          id: `ch-${Date.now()}`,
+          number,
+          title,
+          notes,
+          image: biblioState.draftChapterImage,
+        });
+      }
+
+      const cur = biblioState.notesMap[book.slug] || {};
+      biblioState.notesMap[book.slug] = {
+        ...cur,
+        chapters: list,
+        updatedAt: new Date().toISOString(),
+      };
+      saveBiblioNotes();
+      closeBiblioChapterForm();
+      renderBibliography();
+      renderBiblioChapters(book);
+      const st = document.getElementById("biblio-save-status");
+      if (st) st.textContent = "Kapitel gemt lokalt.";
+    });
 
   document
     .getElementById("biblio-editor-cancel")
@@ -2807,6 +3125,1715 @@ function initBibliography() {
     });
 }
 
+/* Diskret global søgning på tværs af hele appen (delord + booleske operatorer) */
+function wildcardToRegex(term) {
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = escaped.replace(/\\\*/g, ".*");
+  return new RegExp(pattern, "i");
+}
+
+function parseBooleanQuery(rawQuery) {
+  // Opdel først på ELLER / OR / | (udenfor anførselstegn)
+  const orParts = [];
+  let current = "";
+  let inQuotes = false;
+  for (let i = 0; i < rawQuery.length; i++) {
+    const ch = rawQuery[i];
+    if (ch === '"') {
+      inQuotes = !inQuotes;
+      current += ch;
+    } else if (!inQuotes && ch === "|") {
+      orParts.push(current);
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  orParts.push(current);
+
+  // Split også på hel-ord ELLER / OR udenfor anførselstegn
+  const branches = [];
+  for (const part of orParts) {
+    const sub = part.split(/\s+(?:ELLER|OR)\s+/i);
+    for (const s of sub) {
+      const trimmed = s.trim();
+      if (trimmed) branches.push(trimmed);
+    }
+  }
+
+  return branches.map((branch) => {
+    const tokens = [];
+    const re = /(-?"[^"]+"|\S+)/g;
+    let m;
+    while ((m = re.exec(branch)) !== null) {
+      tokens.push(m[1]);
+    }
+
+    const must = [];
+    const mustNot = [];
+    let negateNext = false;
+
+    for (const tok of tokens) {
+      const upper = tok.toUpperCase();
+      if (upper === "OG" || upper === "AND" || tok === "+") {
+        continue;
+      }
+      if (upper === "IKKE" || upper === "NOT") {
+        negateNext = true;
+        continue;
+      }
+      let clean = tok;
+      let isNeg = negateNext;
+      negateNext = false;
+
+      if (clean.startsWith("-") && clean.length > 1) {
+        isNeg = true;
+        clean = clean.slice(1);
+      } else if (clean.startsWith("+") && clean.length > 1) {
+        clean = clean.slice(1);
+      }
+
+      if (clean.startsWith('"') && clean.endsWith('"') && clean.length >= 2) {
+        clean = clean.slice(1, -1);
+      }
+
+      const stripped = clean.replace(/^\*+|\*+$/g, "");
+      if (!stripped) continue;
+
+      const matcher = clean.includes("*")
+        ? { raw: stripped, regex: wildcardToRegex(clean) }
+        : { raw: stripped.toLowerCase(), regex: null };
+
+      if (isNeg) mustNot.push(matcher);
+      else must.push(matcher);
+    }
+
+    return { must, mustNot };
+  });
+}
+
+function testMatcher(haystackLower, matcher) {
+  if (matcher.regex) return matcher.regex.test(haystackLower);
+  return haystackLower.includes(matcher.raw);
+}
+
+function matchesBooleanQuery(haystack, parsedBranches) {
+  if (!parsedBranches.length) return false;
+  const lower = haystack.toLowerCase();
+  return parsedBranches.some(({ must, mustNot }) => {
+    if (must.length === 0 && mustNot.length === 0) return false;
+    const okMust = must.every((m) => testMatcher(lower, m));
+    const okNot = mustNot.every((m) => !testMatcher(lower, m));
+    return okMust && okNot;
+  });
+}
+
+function buildSearchSnippet(text, parsedBranches) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+
+  const terms = parsedBranches
+    .flatMap((b) => b.must.map((m) => m.raw))
+    .filter(Boolean);
+
+  let matchIdx = -1;
+  let matchLen = 0;
+  const lower = clean.toLowerCase();
+  for (const t of terms) {
+    const idx = lower.indexOf(t.toLowerCase());
+    if (idx >= 0) {
+      matchIdx = idx;
+      matchLen = t.length;
+      break;
+    }
+  }
+
+  let excerpt;
+  if (matchIdx >= 0) {
+    const start = Math.max(0, matchIdx - 48);
+    const end = Math.min(clean.length, matchIdx + matchLen + 84);
+    excerpt =
+      (start > 0 ? "…" : "") +
+      clean.slice(start, end) +
+      (end < clean.length ? "…" : "");
+  } else {
+    excerpt = clean.length > 135 ? clean.slice(0, 134) + "…" : clean;
+  }
+
+  let html = escapeHtml(excerpt);
+  for (const t of terms.slice(0, 4)) {
+    const safeT = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    html = html.replace(new RegExp(`(${safeT})`, "ig"), "<mark>$1</mark>");
+  }
+  return html;
+}
+
+function buildGlobalSearchIndex() {
+  const items = [];
+
+  // 1. Sange & Vekselsange (inkl. originaltekster & personlig sangbog)
+  for (const track of ALL_TRACKS) {
+    const lyrics = getTrackLyrics(track);
+    const isChant = track.parentView === "chants";
+    const text = [
+      track.title,
+      track.note || "",
+      track.languages.join(" "),
+      track.collection,
+      lyrics.original || "",
+    ].join(" · ");
+    items.push({
+      section: isChant ? "Vekselsang" : "Sang",
+      title: track.title,
+      text,
+      open: () => openTrackDetail(track.slug),
+    });
+  }
+
+  // 2. Ikoner
+  ICONS.forEach((icon, idx) => {
+    items.push({
+      section: "Ikon",
+      title: icon.title,
+      text: `${icon.title} · ${icon.description}`,
+      open: () => {
+        appState.selectedIconIndex = idx;
+        renderSelectedIcon();
+        setView("icons");
+      },
+    });
+  });
+
+  // 3. Thomasevangeliet (guldcirkel-temaer + alle akvarel-kort & guldpunkter)
+  for (const theme of thomasState.themes) {
+    const pack = LOGIA_CARDS[theme.id];
+    const packTexts = [];
+    if (pack?.summaryPoints) packTexts.push(...pack.summaryPoints);
+    if (pack?.cards) {
+      for (const card of pack.cards) {
+        packTexts.push(card.title, card.subtitle || "", ...(card.notes || []));
+        for (const hs of card.hotspots || []) {
+          packTexts.push(hs.label, hs.title, hs.body);
+        }
+      }
+    }
+    const rangeLabel = formatThemeRange(theme);
+    items.push({
+      section: "Thomasevangeliet",
+      title: `${rangeLabel} — ${theme.title}`,
+      text: `${rangeLabel} ${theme.title} ${theme.notes} ${packTexts.join(" ")}`,
+      open: () => {
+        setView("studies");
+        selectStudyTabBySlug("thomasevangeliet", { pushUrl: true });
+        openThomasModal(theme, { editMode: false });
+      },
+    });
+  }
+
+  // 4. Studier (brugerens egne noter)
+  for (const note of studiesState.data.notes) {
+    const tab = studiesState.data.tabs.find((t) => t.id === note.tabId);
+    items.push({
+      section: `Studier · ${tab ? tab.name : ""}`,
+      title: note.title,
+      text: `${note.title} ${note.source || ""} ${note.body || ""}`,
+      open: () => {
+        setView("studies");
+        selectStudyTabBySlug(note.tabId, { pushUrl: true });
+      },
+    });
+  }
+
+  // 5. Bibliografi (alle 139 værker + bognoter + akvarel-diagrammer)
+  for (const book of BIBLIOGRAPHY) {
+    const cat = BIBLIO_CAT_BY_ID[book.categoryId];
+    const entry = biblioState.notesMap[book.slug] || {};
+    const pack = BIBLIO_CARDS[book.slug];
+    const packTexts = [];
+    if (pack?.summaryPoints) packTexts.push(...pack.summaryPoints);
+    if (pack?.cards) {
+      for (const card of pack.cards) {
+        packTexts.push(card.title, card.subtitle || "", ...(card.notes || []));
+        for (const hs of card.hotspots || []) {
+          packTexts.push(hs.label, hs.title, hs.body);
+        }
+      }
+    }
+    const chaptersText = getBookChapters(book.slug)
+      .map((ch) => `${ch.number} ${ch.title} ${ch.notes || ""}`)
+      .join(" ");
+    items.push({
+      section: "Bibliografi",
+      title: book.title,
+      text: [
+        book.author,
+        book.title,
+        book.year,
+        cat?.name || "",
+        entry.notes || "",
+        entry.quotes || "",
+        chaptersText,
+        packTexts.join(" "),
+      ].join(" · "),
+      open: () => openBiblioDetail(book.slug),
+    });
+  }
+
+  // 5. Alkymisk kort (Obsidian-lærred inkl. brugerens egne kort & rettelser)
+  for (const node of alcState.data.nodes || []) {
+    const plain = String(node.text || "").replace(/==|\*\*|\*/g, "").trim();
+    if (!plain) continue;
+    const firstLine = plain.split(/\n/)[0].slice(0, 72);
+    items.push({
+      section: "Alkymisk kort",
+      title: firstLine.length < plain.length ? `${firstLine}…` : firstLine,
+      text: plain,
+      open: () => {
+        setView("studies", { pushUrl: false });
+        selectStudyTabBySlug("alkymisk-kort", { pushUrl: true });
+        requestAnimationFrame(() => focusAlchemicalNode(node.id));
+      },
+    });
+  }
+
+  // 6. Filipsevangeliet (Ring-Mandala & fraktale forgreninger)
+  for (const node of philipState.data.nodes || []) {
+    const branchesText = (node.branches || [])
+      .map((b) => `${b.range || ""} ${b.title || ""} ${b.notes || ""}`)
+      .join(" ");
+    items.push({
+      section: "Filipsevangeliet",
+      title: `${node.range ? `${node.range} · ` : ""}${node.title}`,
+      text: [node.range, node.title, node.notes, branchesText].join(" · "),
+      open: () => {
+        setView("studies", { pushUrl: false });
+        selectStudyTabBySlug("filipsevangeliet", { pushUrl: true });
+        openPhilipNodeModal(node.id);
+      },
+    });
+  }
+
+  return items;
+}
+
+function initGlobalSearch() {
+  const modal = document.getElementById("global-search-modal");
+  const openBtn = document.getElementById("global-search-open-btn");
+  const closeBtn = document.getElementById("global-search-close-btn");
+  const input = document.getElementById("global-search-input");
+  const meta = document.getElementById("global-search-meta");
+  const countEl = document.getElementById("global-search-count");
+  const list = document.getElementById("global-search-results");
+  if (!modal || !input || !list) return;
+
+  function openSearch() {
+    modal.classList.remove("hidden");
+    input.focus();
+    input.select();
+    runSearch();
+  }
+
+  function closeSearch() {
+    modal.classList.add("hidden");
+  }
+
+  function runSearch() {
+    const raw = input.value.trim();
+    if (!raw) {
+      meta?.classList.add("hidden");
+      list.innerHTML = "";
+      return;
+    }
+
+    const parsed = parseBooleanQuery(raw);
+    const index = buildGlobalSearchIndex();
+    const hits = index.filter((item) => matchesBooleanQuery(item.text, parsed));
+
+    meta?.classList.remove("hidden");
+    if (countEl) {
+      countEl.textContent = `${hits.length} ${hits.length === 1 ? "resultat" : "resultater"} på tværs af appen`;
+    }
+
+    if (hits.length === 0) {
+      list.innerHTML = `
+        <li class="empty-state">
+          <h3>Ingen træffere</h3>
+          <p>Prøv kortere orddele (f.eks. <code>alkym</code>) eller <code>ELLER</code> mellem flere ord.</p>
+        </li>
+      `;
+      return;
+    }
+
+    const shown = hits.slice(0, 40);
+    list.innerHTML = shown
+      .map(
+        (hit, idx) => `
+        <li>
+          <button type="button" class="global-search-item-btn" data-gsearch-idx="${idx}">
+            <div class="global-search-item-top">
+              <span class="global-search-item-title">${escapeHtml(hit.title)}</span>
+              <span class="badge badge-lang">${escapeHtml(hit.section)}</span>
+            </div>
+            <span class="global-search-snippet">${buildSearchSnippet(hit.text, parsed)}</span>
+          </button>
+        </li>
+      `
+      )
+      .join("");
+
+    list.querySelectorAll("[data-gsearch-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const hit = shown[Number(btn.dataset.gsearchIdx)];
+        if (hit) {
+          closeSearch();
+          hit.open();
+        }
+      });
+    });
+  }
+
+  openBtn?.addEventListener("click", openSearch);
+  closeBtn?.addEventListener("click", closeSearch);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeSearch();
+  });
+  input.addEventListener("input", runSearch);
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (modal.classList.contains("hidden")) openSearch();
+      else closeSearch();
+    } else if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+      closeSearch();
+    }
+  });
+}
+
+/* ============================================================================
+ * Interaktivt Obsidian-lærred: Alkymisk kort (Studier → Alkymisk kort)
+ * ============================================================================ */
+const ALC_COLOR_MAP = {
+  "1": { border: "#B85A3A", tint: "rgba(184, 90, 58, 0.08)" },
+  "2": { border: "#D4822A", tint: "rgba(212, 130, 42, 0.09)" },
+  "3": { border: "#C39A19", tint: "rgba(195, 154, 25, 0.09)" },
+  "4": { border: "#4D7E5C", tint: "rgba(77, 126, 92, 0.09)" },
+  "5": { border: "#2F6F8F", tint: "rgba(47, 111, 143, 0.09)" },
+  "6": { border: "#76548E", tint: "rgba(118, 84, 142, 0.09)" },
+};
+
+function getAlcColorStyle(color) {
+  if (!color) return ALC_COLOR_MAP["3"];
+  if (ALC_COLOR_MAP[String(color)]) return ALC_COLOR_MAP[String(color)];
+  if (/^#[0-9a-fA-F]{3,8}$/.test(String(color))) {
+    return { border: color, tint: `${color}1f` };
+  }
+  return ALC_COLOR_MAP["3"];
+}
+
+function cloneDefaultAlchemicalCanvas() {
+  return {
+    nodes: (DEFAULT_ALCHEMICAL_CANVAS.nodes || []).map((n) => ({ ...n })),
+    edges: (DEFAULT_ALCHEMICAL_CANVAS.edges || []).map((e) => ({ ...e })),
+  };
+}
+
+function loadAlchemicalCanvas() {
+  try {
+    const raw = localStorage.getItem(ALCHEMICAL_CANVAS_KEY);
+    if (!raw) return cloneDefaultAlchemicalCanvas();
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed.nodes) && Array.isArray(parsed.edges)) {
+      return parsed;
+    }
+    return cloneDefaultAlchemicalCanvas();
+  } catch {
+    return cloneDefaultAlchemicalCanvas();
+  }
+}
+
+const alcState = {
+  data: loadAlchemicalCanvas(),
+  mode: "canvas", // "canvas" | "list"
+  scale: 0.45,
+  panX: 300,
+  panY: 300,
+  hasFittedOnce: false,
+  connectMode: false,
+  connectFromId: null,
+  editingNodeId: null,
+  highlightedNodeId: null,
+};
+
+function saveAlchemicalCanvas() {
+  try {
+    localStorage.setItem(ALCHEMICAL_CANVAS_KEY, JSON.stringify(alcState.data));
+  } catch {
+    // Ignorér hvis localStorage er fuldt
+  }
+}
+
+function formatObsidianMarkdown(raw) {
+  let html = escapeHtml(String(raw || ""));
+  html = html.replace(/==([^=]+)==/g, "<mark>$1</mark>");
+  html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  return html;
+}
+
+function getEdgeAnchor(node, side) {
+  const x = Number(node.x) || 0;
+  const y = Number(node.y) || 0;
+  const w = Number(node.width) || 300;
+  const h = Number(node.height) || 120;
+  switch (side) {
+    case "top":
+      return { x: x + w / 2, y, dx: 0, dy: -1 };
+    case "bottom":
+      return { x: x + w / 2, y: y + h, dx: 0, dy: 1 };
+    case "left":
+      return { x, y: y + h / 2, dx: -1, dy: 0 };
+    case "right":
+      return { x: x + w, y: y + h / 2, dx: 1, dy: 0 };
+    default:
+      return { x: x + w / 2, y: y + h / 2, dx: 0, dy: 0 };
+  }
+}
+
+function inferBestSides(fromNode, toNode) {
+  const fx = fromNode.x + (fromNode.width || 300) / 2;
+  const fy = fromNode.y + (fromNode.height || 120) / 2;
+  const tx = toNode.x + (toNode.width || 300) / 2;
+  const ty = toNode.y + (toNode.height || 120) / 2;
+  const dx = tx - fx;
+  const dy = ty - fy;
+  if (Math.abs(dx) >= Math.abs(dy)) {
+    return dx >= 0
+      ? { fromSide: "right", toSide: "left" }
+      : { fromSide: "left", toSide: "right" };
+  }
+  return dy >= 0
+    ? { fromSide: "bottom", toSide: "top" }
+    : { fromSide: "top", toSide: "bottom" };
+}
+
+function applyAlcTransform() {
+  const stage = document.getElementById("alc-stage");
+  const zoomLabel = document.getElementById("alc-zoom-label");
+  if (stage) {
+    stage.style.transform = `translate(${alcState.panX}px, ${alcState.panY}px) scale(${alcState.scale})`;
+  }
+  if (zoomLabel) {
+    zoomLabel.textContent = `${Math.round(alcState.scale * 100)}%`;
+  }
+}
+
+function renderAlchemicalEdges() {
+  const svg = document.getElementById("alc-edges-svg");
+  if (!svg) return;
+  const nodeMap = new Map(alcState.data.nodes.map((n) => [n.id, n]));
+
+  const paths = [];
+  for (const edge of alcState.data.edges || []) {
+    const fromNode = nodeMap.get(edge.fromNode);
+    const toNode = nodeMap.get(edge.toNode);
+    if (!fromNode || !toNode) continue;
+
+    const sides =
+      edge.fromSide && edge.toSide
+        ? { fromSide: edge.fromSide, toSide: edge.toSide }
+        : inferBestSides(fromNode, toNode);
+    const a = getEdgeAnchor(fromNode, sides.fromSide);
+    const b = getEdgeAnchor(toNode, sides.toSide);
+    const dist = Math.hypot(b.x - a.x, b.y - a.y);
+    const pull = Math.min(220, Math.max(60, dist * 0.32));
+    const c1x = a.x + a.dx * pull;
+    const c1y = a.y + a.dy * pull;
+    const c2x = b.x + b.dx * pull;
+    const c2y = b.y + b.dy * pull;
+    const col = getAlcColorStyle(edge.color).border;
+
+    paths.push(
+      `<path d="M ${a.x} ${a.y} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${b.x} ${b.y}" fill="none" stroke="${col}" stroke-width="3.5" stroke-opacity="0.72" marker-end="url(#alc-arrow)" />`
+    );
+  }
+
+  svg.innerHTML = `
+    <defs>
+      <marker id="alc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8C7352" />
+      </marker>
+    </defs>
+    ${paths.join("")}
+  `;
+}
+
+function renderAlchemicalList() {
+  const listEl = document.getElementById("alc-list-view");
+  if (!listEl) return;
+
+  const sorted = [...alcState.data.nodes].sort((a, b) => (a.y - b.y) || (a.x - b.x));
+  listEl.innerHTML = sorted
+    .map((node) => {
+      const style = getAlcColorStyle(node.color);
+      return `
+        <button
+          type="button"
+          class="alc-list-card"
+          data-alc-list-id="${escapeHtml(node.id)}"
+          style="--alc-border:${style.border};"
+        >${formatObsidianMarkdown(node.text)}</button>
+      `;
+    })
+    .join("");
+
+  listEl.querySelectorAll("[data-alc-list-id]").forEach((btn) => {
+    btn.addEventListener("click", () => openAlcNodeModal(btn.dataset.alcListId));
+  });
+}
+
+function renderAlchemicalCanvas() {
+  const layer = document.getElementById("alc-nodes-layer");
+  const viewport = document.getElementById("alc-viewport");
+  const listEl = document.getElementById("alc-list-view");
+  const zoomCtrl = document.getElementById("alc-zoom-controls");
+  if (!layer || !viewport) return;
+
+  const isList = alcState.mode === "list";
+  viewport.classList.toggle("hidden", isList);
+  listEl?.classList.toggle("hidden", !isList);
+  zoomCtrl?.classList.toggle("hidden", isList);
+
+  if (isList) {
+    renderAlchemicalList();
+    return;
+  }
+
+  layer.innerHTML = "";
+  for (const node of alcState.data.nodes) {
+    const style = getAlcColorStyle(node.color);
+    const el = document.createElement("div");
+    el.className = "alc-node";
+    if (alcState.connectMode && alcState.connectFromId === node.id) {
+      el.classList.add("is-connect-source");
+    }
+    if (alcState.highlightedNodeId === node.id) {
+      el.classList.add("is-highlighted");
+    }
+    el.dataset.nodeId = node.id;
+    el.style.left = `${node.x}px`;
+    el.style.top = `${node.y}px`;
+    el.style.width = `${node.width || 300}px`;
+    el.style.minHeight = `${node.height || 80}px`;
+    el.style.setProperty("--alc-border", style.border);
+    el.style.setProperty("--alc-tint", style.tint);
+    el.innerHTML = `<div class="alc-node-content">${formatObsidianMarkdown(node.text)}</div>`;
+
+    let dragStart = null;
+    let moved = false;
+
+    el.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      e.stopPropagation();
+      el.setPointerCapture(e.pointerId);
+      dragStart = {
+        clientX: e.clientX,
+        clientY: e.clientY,
+        origX: node.x,
+        origY: node.y,
+      };
+      moved = false;
+      el.classList.add("is-dragging");
+    });
+
+    el.addEventListener("pointermove", (e) => {
+      if (!dragStart) return;
+      const dx = (e.clientX - dragStart.clientX) / alcState.scale;
+      const dy = (e.clientY - dragStart.clientY) / alcState.scale;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+      if (moved && !alcState.connectMode) {
+        node.x = Math.round(dragStart.origX + dx);
+        node.y = Math.round(dragStart.origY + dy);
+        el.style.left = `${node.x}px`;
+        el.style.top = `${node.y}px`;
+        renderAlchemicalEdges();
+      }
+    });
+
+    const endDrag = (e) => {
+      if (!dragStart) return;
+      el.classList.remove("is-dragging");
+      try {
+        el.releasePointerCapture(e.pointerId);
+      } catch {
+        // ignore
+      }
+      const wasMoved = moved;
+      dragStart = null;
+      if (wasMoved && !alcState.connectMode) {
+        saveAlchemicalCanvas();
+      } else {
+        handleAlcNodeClick(node.id);
+      }
+    };
+
+    el.addEventListener("pointerup", endDrag);
+    el.addEventListener("pointercancel", endDrag);
+
+    layer.appendChild(el);
+  }
+
+  renderAlchemicalEdges();
+  applyAlcTransform();
+}
+
+function fitAlchemicalCanvas() {
+  const viewport = document.getElementById("alc-viewport");
+  if (!viewport || alcState.data.nodes.length === 0) return;
+  const rect = viewport.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const n of alcState.data.nodes) {
+    minX = Math.min(minX, n.x);
+    minY = Math.min(minY, n.y);
+    maxX = Math.max(maxX, n.x + (n.width || 300));
+    maxY = Math.max(maxY, n.y + (n.height || 120));
+  }
+
+  const contentW = Math.max(300, maxX - minX);
+  const contentH = Math.max(300, maxY - minY);
+  const pad = 44;
+  const scale = Math.min(
+    1.15,
+    Math.max(0.18, Math.min((rect.width - pad * 2) / contentW, (rect.height - pad * 2) / contentH))
+  );
+  alcState.scale = scale;
+  alcState.panX = (rect.width - contentW * scale) / 2 - minX * scale;
+  alcState.panY = (rect.height - contentH * scale) / 2 - minY * scale;
+  alcState.hasFittedOnce = true;
+  applyAlcTransform();
+}
+
+function focusAlchemicalNode(nodeId) {
+  const node = alcState.data.nodes.find((n) => n.id === nodeId);
+  const viewport = document.getElementById("alc-viewport");
+  if (!node || !viewport) return;
+  alcState.mode = "canvas";
+  document.getElementById("alc-mode-canvas")?.classList.add("is-active");
+  document.getElementById("alc-mode-list")?.classList.remove("is-active");
+  alcState.highlightedNodeId = nodeId;
+  renderAlchemicalCanvas();
+  const rect = viewport.getBoundingClientRect();
+  if (rect.width && rect.height) {
+    alcState.scale = 0.85;
+    alcState.panX = rect.width / 2 - (node.x + (node.width || 300) / 2) * alcState.scale;
+    alcState.panY = rect.height / 2 - (node.y + (node.height || 120) / 2) * alcState.scale;
+    applyAlcTransform();
+  }
+  setTimeout(() => {
+    if (alcState.highlightedNodeId === nodeId) {
+      alcState.highlightedNodeId = null;
+      renderAlchemicalCanvas();
+    }
+  }, 3500);
+}
+
+function setAlcConnectMode(active) {
+  alcState.connectMode = active;
+  alcState.connectFromId = null;
+  const banner = document.getElementById("alc-connect-banner");
+  const msg = document.getElementById("alc-connect-msg");
+  banner?.classList.toggle("hidden", !active);
+  if (msg) {
+    msg.textContent =
+      "Klik på det første kort (fra), og derefter på det andet kort (til) for at oprette en forbindelse.";
+  }
+  renderAlchemicalCanvas();
+}
+
+function handleAlcNodeClick(nodeId) {
+  if (alcState.connectMode) {
+    if (!alcState.connectFromId) {
+      alcState.connectFromId = nodeId;
+      const msg = document.getElementById("alc-connect-msg");
+      if (msg) msg.textContent = "Startkort valgt! Klik nu på slutkortet for at forbinde dem.";
+      renderAlchemicalCanvas();
+    } else if (alcState.connectFromId !== nodeId) {
+      const fromNode = alcState.data.nodes.find((n) => n.id === alcState.connectFromId);
+      const toNode = alcState.data.nodes.find((n) => n.id === nodeId);
+      if (fromNode && toNode) {
+        const sides = inferBestSides(fromNode, toNode);
+        alcState.data.edges.push({
+          id: `edge-${Date.now().toString(36)}`,
+          fromNode: fromNode.id,
+          fromSide: sides.fromSide,
+          toNode: toNode.id,
+          toSide: sides.toSide,
+          color: fromNode.color || "3",
+        });
+        saveAlchemicalCanvas();
+      }
+      setAlcConnectMode(false);
+    }
+    return;
+  }
+  openAlcNodeModal(nodeId);
+}
+
+function openAlcNodeModal(nodeId) {
+  const modal = document.getElementById("alc-node-modal");
+  const heading = document.getElementById("alc-modal-heading");
+  const textEl = document.getElementById("alc-input-text");
+  const colorEl = document.getElementById("alc-input-color");
+  const widthEl = document.getElementById("alc-input-width");
+  const delBtn = document.getElementById("alc-delete-node-btn");
+  const edgesWrap = document.getElementById("alc-edges-manage");
+  const edgesList = document.getElementById("alc-edges-list");
+  if (!modal || !textEl || !colorEl || !widthEl) return;
+
+  alcState.editingNodeId = nodeId || null;
+  const existing = nodeId
+    ? alcState.data.nodes.find((n) => n.id === nodeId)
+    : null;
+
+  if (existing) {
+    heading.textContent = "Redigér kort";
+    textEl.value = existing.text || "";
+    colorEl.value = existing.color || "3";
+    widthEl.value = existing.width || 420;
+    delBtn?.classList.remove("hidden");
+
+    const related = alcState.data.edges.filter(
+      (e) => e.fromNode === existing.id || e.toNode === existing.id
+    );
+    if (edgesWrap && edgesList) {
+      edgesWrap.classList.toggle("hidden", related.length === 0);
+      edgesList.innerHTML = related
+        .map((edge) => {
+          const otherId = edge.fromNode === existing.id ? edge.toNode : edge.fromNode;
+          const other = alcState.data.nodes.find((n) => n.id === otherId);
+          const dir = edge.fromNode === existing.id ? "→" : "←";
+          const label = other
+            ? String(other.text || "").replace(/==|\*\*|\*/g, "").slice(0, 48)
+            : otherId;
+          return `
+            <li class="alc-edge-row">
+              <span>${dir} ${escapeHtml(label)}</span>
+              <button type="button" class="link-btn" data-del-edge="${escapeHtml(edge.id)}">Fjern</button>
+            </li>
+          `;
+        })
+        .join("");
+
+      edgesList.querySelectorAll("[data-del-edge]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          alcState.data.edges = alcState.data.edges.filter(
+            (e) => e.id !== btn.dataset.delEdge
+          );
+          saveAlchemicalCanvas();
+          renderAlchemicalCanvas();
+          openAlcNodeModal(existing.id);
+        });
+      });
+    }
+  } else {
+    heading.textContent = "Nyt kort i Alkymisk kort";
+    textEl.value = "";
+    colorEl.value = "3";
+    widthEl.value = 420;
+    delBtn?.classList.add("hidden");
+    edgesWrap?.classList.add("hidden");
+  }
+
+  modal.classList.remove("hidden");
+  textEl.focus();
+}
+
+function closeAlcNodeModal() {
+  document.getElementById("alc-node-modal")?.classList.add("hidden");
+  alcState.editingNodeId = null;
+}
+
+function initAlchemicalCanvas() {
+  const viewport = document.getElementById("alc-viewport");
+  const modeCanvasBtn = document.getElementById("alc-mode-canvas");
+  const modeListBtn = document.getElementById("alc-mode-list");
+  const zoomInBtn = document.getElementById("alc-zoom-in");
+  const zoomOutBtn = document.getElementById("alc-zoom-out");
+  const fitBtn = document.getElementById("alc-fit-btn");
+  const addNodeBtn = document.getElementById("alc-add-node-btn");
+  const connectBtn = document.getElementById("alc-connect-btn");
+  const connectCancelBtn = document.getElementById("alc-connect-cancel");
+  const exportBtn = document.getElementById("alc-export-btn");
+  const importInput = document.getElementById("alc-import-input");
+  const resetBtn = document.getElementById("alc-reset-btn");
+  const modal = document.getElementById("alc-node-modal");
+  const modalClose = document.getElementById("alc-modal-close");
+  const modalCancel = document.getElementById("alc-modal-cancel");
+  const form = document.getElementById("alc-node-form");
+  const delBtn = document.getElementById("alc-delete-node-btn");
+  if (!viewport) return;
+
+  // Panning i baggrunden
+  let panStart = null;
+  viewport.addEventListener("pointerdown", (e) => {
+    if (e.target !== viewport && e.target !== document.getElementById("alc-stage")) return;
+    if (e.button !== 0) return;
+    viewport.setPointerCapture(e.pointerId);
+    panStart = {
+      x: e.clientX,
+      y: e.clientY,
+      panX: alcState.panX,
+      panY: alcState.panY,
+    };
+    viewport.classList.add("is-panning");
+  });
+
+  viewport.addEventListener("pointermove", (e) => {
+    if (!panStart) return;
+    alcState.panX = panStart.panX + (e.clientX - panStart.x);
+    alcState.panY = panStart.panY + (e.clientY - panStart.y);
+    applyAlcTransform();
+  });
+
+  const endPan = (e) => {
+    if (!panStart) return;
+    viewport.classList.remove("is-panning");
+    try {
+      viewport.releasePointerCapture(e.pointerId);
+    } catch {
+      // ignore
+    }
+    panStart = null;
+  };
+  viewport.addEventListener("pointerup", endPan);
+  viewport.addEventListener("pointercancel", endPan);
+
+  // Zoom med musehjul / trackpad
+  viewport.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      const rect = viewport.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      const nextScale = Math.min(2.2, Math.max(0.16, alcState.scale * factor));
+      const ratio = nextScale / alcState.scale;
+      alcState.panX = cx - (cx - alcState.panX) * ratio;
+      alcState.panY = cy - (cy - alcState.panY) * ratio;
+      alcState.scale = nextScale;
+      applyAlcTransform();
+    },
+    { passive: false }
+  );
+
+  function zoomByCenter(factor) {
+    const rect = viewport.getBoundingClientRect();
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    const nextScale = Math.min(2.2, Math.max(0.16, alcState.scale * factor));
+    const ratio = nextScale / alcState.scale;
+    alcState.panX = cx - (cx - alcState.panX) * ratio;
+    alcState.panY = cy - (cy - alcState.panY) * ratio;
+    alcState.scale = nextScale;
+    applyAlcTransform();
+  }
+
+  zoomInBtn?.addEventListener("click", () => zoomByCenter(1.2));
+  zoomOutBtn?.addEventListener("click", () => zoomByCenter(0.83));
+  fitBtn?.addEventListener("click", () => fitAlchemicalCanvas());
+
+  modeCanvasBtn?.addEventListener("click", () => {
+    alcState.mode = "canvas";
+    modeCanvasBtn.classList.add("is-active");
+    modeListBtn?.classList.remove("is-active");
+    renderAlchemicalCanvas();
+  });
+
+  modeListBtn?.addEventListener("click", () => {
+    alcState.mode = "list";
+    modeListBtn.classList.add("is-active");
+    modeCanvasBtn?.classList.remove("is-active");
+    renderAlchemicalCanvas();
+  });
+
+  addNodeBtn?.addEventListener("click", () => openAlcNodeModal(null));
+  connectBtn?.addEventListener("click", () => setAlcConnectMode(!alcState.connectMode));
+  connectCancelBtn?.addEventListener("click", () => setAlcConnectMode(false));
+
+  modalClose?.addEventListener("click", closeAlcNodeModal);
+  modalCancel?.addEventListener("click", closeAlcNodeModal);
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeAlcNodeModal();
+  });
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = document.getElementById("alc-input-text")?.value.trim() || "";
+    const color = document.getElementById("alc-input-color")?.value || "3";
+    const width = Number(document.getElementById("alc-input-width")?.value) || 420;
+    if (!text) return;
+
+    if (alcState.editingNodeId) {
+      const target = alcState.data.nodes.find((n) => n.id === alcState.editingNodeId);
+      if (target) {
+        target.text = text;
+        target.color = color;
+        target.width = width;
+      }
+    } else {
+      const rect = viewport.getBoundingClientRect();
+      const centerX = Math.round(((rect.width || 600) / 2 - alcState.panX) / alcState.scale - width / 2);
+      const centerY = Math.round(((rect.height || 400) / 2 - alcState.panY) / alcState.scale - 90);
+      alcState.data.nodes.push({
+        id: `node-${Date.now().toString(36)}`,
+        type: "text",
+        text,
+        x: centerX,
+        y: centerY,
+        width,
+        height: 180,
+        color,
+      });
+    }
+
+    saveAlchemicalCanvas();
+    closeAlcNodeModal();
+    renderAlchemicalCanvas();
+  });
+
+  delBtn?.addEventListener("click", () => {
+    if (!alcState.editingNodeId) return;
+    if (!window.confirm("Vil du slette dette kort og dets forbindelser?")) return;
+    const id = alcState.editingNodeId;
+    alcState.data.nodes = alcState.data.nodes.filter((n) => n.id !== id);
+    alcState.data.edges = alcState.data.edges.filter(
+      (e) => e.fromNode !== id && e.toNode !== id
+    );
+    saveAlchemicalCanvas();
+    closeAlcNodeModal();
+    renderAlchemicalCanvas();
+  });
+
+  exportBtn?.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(alcState.data, null, 2)], {
+      type: "application/json;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Alkymisk kort.canvas";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  importInput?.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        if (!Array.isArray(parsed.nodes) || !Array.isArray(parsed.edges)) {
+          window.alert("Filen ligner ikke en gyldig Obsidian .canvas-fil.");
+          return;
+        }
+        alcState.data = parsed;
+        alcState.hasFittedOnce = false;
+        saveAlchemicalCanvas();
+        renderAlchemicalCanvas();
+        fitAlchemicalCanvas();
+      } catch {
+        window.alert("Kunne ikke læse .canvas-filen.");
+      }
+    };
+    reader.readAsText(file);
+    importInput.value = "";
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    if (!window.confirm("Nulstil Alkymisk kort til den oprindelige Obsidian-version?")) return;
+    alcState.data = cloneDefaultAlchemicalCanvas();
+    alcState.hasFittedOnce = false;
+    saveAlchemicalCanvas();
+    renderAlchemicalCanvas();
+    fitAlchemicalCanvas();
+  });
+}
+
+/* ============================================================================
+ * Filipsevangeliet: Koncentrisk Ring-Mandala, Spiral (helikos tropon) & Fraktal udfoldelse
+ * ============================================================================ */
+const PHILIP_RING_META = {
+  0: { name: "Centrum", radius: 0, desc: "Det essentielle hjerte" },
+  1: { name: "Indre ring", radius: 108, desc: "Tærsklen til Centrum" },
+  2: { name: "Mellemring", radius: 182, desc: "Billeder & Sakramenter" },
+  3: { name: "Ydre ring", radius: 252, desc: "Indgang & Kulmination" },
+};
+
+function cloneDefaultPhilipMandala() {
+  return {
+    version: DEFAULT_PHILIP_MANDALA.version || "ta-72-v1",
+    nodes: (DEFAULT_PHILIP_MANDALA.nodes || []).map((n) => ({
+      ...n,
+      branches: (n.branches || []).map((b) => ({ ...b })),
+    })),
+  };
+}
+
+function loadPhilipMandala() {
+  try {
+    const raw = localStorage.getItem(PHILIP_MANDALA_KEY);
+    if (!raw) return cloneDefaultPhilipMandala();
+    const parsed = JSON.parse(raw);
+    if (
+      parsed.version === (DEFAULT_PHILIP_MANDALA.version || "ta-72-v1") &&
+      Array.isArray(parsed.nodes) &&
+      parsed.nodes.length > 0
+    ) {
+      return parsed;
+    }
+    return cloneDefaultPhilipMandala();
+  } catch {
+    return cloneDefaultPhilipMandala();
+  }
+}
+
+const philipState = {
+  data: loadPhilipMandala(),
+  activeNodeId: null,
+  hoveredNodeId: null,
+  editingNodeId: null,
+  editingBranchId: null,
+};
+
+function savePhilipMandala() {
+  try {
+    localStorage.setItem(PHILIP_MANDALA_KEY, JSON.stringify(philipState.data));
+  } catch {
+    // ignorér
+  }
+}
+
+function getPhilipNodeCoords(node) {
+  const cx = 320;
+  const cy = 320;
+  const r = PHILIP_RING_META[node.ring]?.radius ?? 252;
+  if (r === 0) return { x: cx, y: cy };
+  const rad = ((Number(node.angleDeg) || 0) - 90) * (Math.PI / 180);
+  return {
+    x: cx + r * Math.cos(rad),
+    y: cy + r * Math.sin(rad),
+  };
+}
+
+function buildPhilipSpiralPath(cx, cy, maxR, turns, startAngleOffset = 0) {
+  const pts = [];
+  const steps = 160;
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const angle = -Math.PI / 2 + startAngleOffset + t * turns * Math.PI * 2;
+    const r = maxR * (1 - t * 0.86);
+    const x = cx + r * Math.cos(angle);
+    const y = cy + r * Math.sin(angle);
+    pts.push(`${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`);
+  }
+  return pts.join(" ");
+}
+
+function buildHexagramPoints(cx, cy, r, offsetDeg) {
+  const pts = [];
+  for (let i = 0; i < 3; i++) {
+    const rad = ((offsetDeg + i * 120) * Math.PI) / 180;
+    pts.push(`${(cx + r * Math.cos(rad)).toFixed(1)},${(cy + r * Math.sin(rad)).toFixed(1)}`);
+  }
+  return pts.join(" ");
+}
+
+function renderPhilipMandala() {
+  const svg = document.getElementById("philip-mandala-svg");
+  const legendWrap = document.getElementById("philip-legend-list");
+  if (!svg) return;
+
+  const cx = 320;
+  const cy = 320;
+  const nodes = philipState.data.nodes || [];
+  const nodeMap = new Map(nodes.map((n) => [n.id, n]));
+  const focusId = philipState.hoveredNodeId || philipState.activeNodeId;
+  const focusNode = focusId ? nodeMap.get(focusId) : null;
+
+  // 1. Dobbelte spiral-arme (helikos tropon) inspireret af Temple Mysteries
+  const spiralPathA = buildPhilipSpiralPath(cx, cy, 268, 2.5, 0);
+  const spiralPathB = buildPhilipSpiralPath(cx, cy, 268, 2.5, Math.PI);
+  const hexUp = buildHexagramPoints(cx, cy, 46, -90);
+  const hexDown = buildHexagramPoints(cx, cy, 46, 90);
+
+  // 2. Diskrete tekstafsnitsmarkører langs yderkanten (TA1–TA72)
+  const sectionMarks = [1, 9, 18, 27, 36, 45, 54, 63, 72];
+  const marksSvg = sectionMarks
+    .map((sec) => {
+      const ratio = (sec - 1) / 71;
+      const rad = -Math.PI / 2 + ratio * Math.PI * 2;
+      const x = cx + 288 * Math.cos(rad);
+      const y = cy + 288 * Math.sin(rad);
+      return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="10.5" fill="#9A8870" font-family="Inter, sans-serif">TA${sec}</text>`;
+    })
+    .join("");
+
+  // 3. Spejlingslinjer mellem par (A ↔ A') gennem Centrum
+  const drawnPairs = new Set();
+  const mirrorLinesSvg = [];
+  for (const node of nodes) {
+    if (!node.mirrorId || !nodeMap.has(node.mirrorId)) continue;
+    const key = [node.id, node.mirrorId].sort().join("|");
+    if (drawnPairs.has(key)) continue;
+    drawnPairs.add(key);
+
+    const a = getPhilipNodeCoords(node);
+    const b = getPhilipNodeCoords(nodeMap.get(node.mirrorId));
+    const isHighlighted =
+      focusNode && (focusNode.id === node.id || focusNode.id === node.mirrorId);
+
+    mirrorLinesSvg.push(`
+      <path
+        d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${cx} ${cy} ${b.x.toFixed(1)} ${b.y.toFixed(1)}"
+        fill="none"
+        stroke="${isHighlighted ? "#C39A19" : (node.color || "#D6AB69")}"
+        stroke-width="${isHighlighted ? "3.2" : "1.4"}"
+        stroke-dasharray="${isHighlighted ? "none" : "5 6"}"
+        opacity="${isHighlighted ? "0.9" : "0.35"}"
+      />
+    `);
+  }
+
+  // 4. Fraktale udstrålinger fra punkter der har forgreninger
+  const fractalRaysSvg = [];
+  for (const node of nodes) {
+    const branches = node.branches || [];
+    if (branches.length === 0) continue;
+    const pos = getPhilipNodeCoords(node);
+    const baseAngle =
+      node.ring === 0
+        ? 0
+        : ((Number(node.angleDeg) || 0) - 90) * (Math.PI / 180);
+    branches.forEach((_, idx) => {
+      const spread =
+        node.ring === 0
+          ? (idx / branches.length) * Math.PI * 2
+          : baseAngle + ((idx - (branches.length - 1) / 2) * 0.34);
+      const len = node.ring === 0 ? 54 : 30;
+      const bx = pos.x + len * Math.cos(spread);
+      const by = pos.y + len * Math.sin(spread);
+      fractalRaysSvg.push(`
+        <line x1="${pos.x.toFixed(1)}" y1="${pos.y.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="#D6AB69" stroke-width="1.6" opacity="0.7" />
+        <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="3.6" fill="#D6AB69" opacity="0.88" />
+      `);
+    });
+  }
+
+  // 5. Klikbare punkter (juvel-noder på ringene & det lysende Centrum)
+  const nodesSvg = nodes
+    .map((node) => {
+      const pos = getPhilipNodeCoords(node);
+      const isCenter = node.ring === 0;
+      const isMirrorOfFocus =
+        focusNode &&
+        (focusNode.id === node.id || focusNode.mirrorId === node.id);
+      const r = isCenter ? 36 : 14;
+      const shortRange = String(node.range || "").replace(/^Afsnit\s*/i, "");
+
+      if (isCenter) {
+        return `
+          <g
+            class="philip-node-dot"
+            data-philip-node="${escapeHtml(node.id)}"
+            role="button"
+            tabindex="0"
+            aria-label="${escapeHtml(`${node.range} — ${node.title}`)}"
+          >
+            <circle cx="${cx}" cy="${cy}" r="58" fill="url(#philipCenterGlow)" />
+            ${
+              isMirrorOfFocus
+                ? `<circle cx="${cx}" cy="${cy}" r="52" fill="none" stroke="#C39A19" stroke-width="2.4" opacity="0.9" />`
+                : ""
+            }
+            <!-- Gylden seksstjerne (Temple Mysteries — forening af øvre & nedre) -->
+            <polygon points="${hexUp}" fill="rgba(214, 171, 105, 0.22)" stroke="#C39A19" stroke-width="2.2" stroke-linejoin="round" />
+            <polygon points="${hexDown}" fill="rgba(214, 171, 105, 0.22)" stroke="#C39A19" stroke-width="2.2" stroke-linejoin="round" />
+            <!-- Indre øje & levende flamme -->
+            <circle cx="${cx}" cy="${cy}" r="22" fill="#2A241B" stroke="#D6AB69" stroke-width="2" />
+            <path d="M ${cx - 17} ${cy} Q ${cx} ${cy - 13} ${cx + 17} ${cy} Q ${cx} ${cy + 13} ${cx - 17} ${cy} Z" fill="#FBF6EE" opacity="0.94" />
+            <circle cx="${cx}" cy="${cy}" r="7.5" fill="#2E4A5E" />
+            <!-- Lille gylden flamme i øjets kerne -->
+            <path d="M ${cx} ${cy - 6} C ${cx + 3.2} ${cy - 1} ${cx + 3} ${cy + 3.8} ${cx} ${cy + 4.8} C ${cx - 3} ${cy + 3.8} ${cx - 3.2} ${cy - 1} ${cx} ${cy - 6} Z" fill="#E9B846" />
+            <text
+              x="${cx}"
+              y="${cy + 58}"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-size="10.5"
+              font-weight="600"
+              fill="#6D5422"
+              font-family="Inter, sans-serif"
+            >${escapeHtml(shortRange || "Centrum")}</text>
+          </g>
+        `;
+      }
+
+      return `
+        <g
+          class="philip-node-dot"
+          data-philip-node="${escapeHtml(node.id)}"
+          role="button"
+          tabindex="0"
+          aria-label="${escapeHtml(`${node.range} — ${node.title}`)}"
+        >
+          ${
+            isMirrorOfFocus
+              ? `<circle cx="${pos.x.toFixed(1)}" cy="${pos.y.toFixed(1)}" r="${r + 7}" fill="none" stroke="#C39A19" stroke-width="2.4" opacity="0.9" />`
+              : ""
+          }
+          <circle
+            cx="${pos.x.toFixed(1)}"
+            cy="${pos.y.toFixed(1)}"
+            r="${r}"
+            fill="${node.color || "#C39A19"}"
+            stroke="#FBF6EE"
+            stroke-width="2.5"
+          />
+          <text
+            x="${pos.x.toFixed(1)}"
+            y="${(pos.y + r + 14).toFixed(1)}"
+            text-anchor="middle"
+            dominant-baseline="central"
+            font-size="10"
+            font-weight="600"
+            fill="#3E3426"
+            font-family="Inter, sans-serif"
+          >${escapeHtml(shortRange)}</text>
+        </g>
+      `;
+    })
+    .join("");
+
+  svg.innerHTML = `
+    <defs>
+      <radialGradient id="philipCenterGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#E7C26B" stop-opacity="0.65" />
+        <stop offset="100%" stop-color="#D6AB69" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <!-- Koncentriske guldringe (Persisk tæppe / Ring-komposition) -->
+    <circle cx="${cx}" cy="${cy}" r="268" fill="none" stroke="#D6AB69" stroke-width="1" stroke-dasharray="3 6" opacity="0.45" />
+    <circle cx="${cx}" cy="${cy}" r="252" fill="none" stroke="#D6AB69" stroke-width="1.8" opacity="0.7" />
+    <circle cx="${cx}" cy="${cy}" r="182" fill="none" stroke="#D6AB69" stroke-width="1.5" opacity="0.6" />
+    <circle cx="${cx}" cy="${cy}" r="108" fill="none" stroke="#D6AB69" stroke-width="1.4" opacity="0.58" />
+
+    <!-- Dobbelte spiral-arme (helikos tropon) fra yderkant ind mod Centrum -->
+    <path d="${spiralPathA}" fill="none" stroke="#C39A19" stroke-width="1.8" opacity="0.45" />
+    <path d="${spiralPathB}" fill="none" stroke="#D6AB69" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.48" />
+
+    <!-- Afsnitsmarkører (1–127) -->
+    ${marksSvg}
+
+    <!-- Spejlingsbuer gennem Centrum -->
+    ${mirrorLinesSvg.join("")}
+
+    <!-- Fraktale stråler fra punkter med forgreninger -->
+    ${fractalRaysSvg.join("")}
+
+    <!-- Klikbare punkter -->
+    ${nodesSvg}
+  `;
+
+  svg.querySelectorAll("[data-philip-node]").forEach((el) => {
+    const id = el.dataset.philipNode;
+    el.addEventListener("mouseenter", () => {
+      if (philipState.hoveredNodeId !== id) {
+        philipState.hoveredNodeId = id;
+        renderPhilipMandala();
+      }
+    });
+    el.addEventListener("mouseleave", () => {
+      if (philipState.hoveredNodeId === id) {
+        philipState.hoveredNodeId = null;
+        renderPhilipMandala();
+      }
+    });
+    el.addEventListener("click", () => openPhilipNodeModal(id));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openPhilipNodeModal(id);
+      }
+    });
+  });
+
+  // Sidepanel grupperet efter ring (Centrum → Indre → Mellem → Ydre)
+  if (legendWrap) {
+    const ringOrder = [0, 1, 2, 3];
+    legendWrap.innerHTML = ringOrder
+      .map((rKey) => {
+        const groupNodes = nodes.filter((n) => n.ring === rKey);
+        if (groupNodes.length === 0) return "";
+        const meta = PHILIP_RING_META[rKey];
+        const itemsHtml = groupNodes
+          .map((n) => {
+            const brCount = (n.branches || []).length;
+            return `
+              <li class="thomas-legend-item">
+                <button type="button" class="thomas-legend-btn" data-philip-legend="${escapeHtml(n.id)}">
+                  <span class="thomas-legend-swatch" style="background:${escapeHtml(n.color || "#C39A19")}"></span>
+                  <span class="thomas-legend-text">
+                    <strong>${escapeHtml(n.range || meta.name)}</strong>
+                    <span>${escapeHtml(n.title)}${brCount ? ` · ${brCount} forgrening${brCount === 1 ? "" : "er"}` : ""}</span>
+                  </span>
+                </button>
+              </li>
+            `;
+          })
+          .join("");
+        return `
+          <div>
+            <h4 class="philip-legend-group-title">${escapeHtml(meta.name)} — ${escapeHtml(meta.desc)}</h4>
+            <ul class="thomas-legend-list">${itemsHtml}</ul>
+          </div>
+        `;
+      })
+      .join("");
+
+    legendWrap.querySelectorAll("[data-philip-legend]").forEach((btn) => {
+      btn.addEventListener("click", () => openPhilipNodeModal(btn.dataset.philipLegend));
+    });
+  }
+}
+
+function renderPhilipFractalSection(node) {
+  const svgWrap = document.getElementById("philip-fractal-svg-wrap");
+  const svg = document.getElementById("philip-fractal-svg");
+  const list = document.getElementById("philip-branches-list");
+  if (!list) return;
+
+  const branches = node.branches || [];
+  if (svgWrap && svg) {
+    svgWrap.classList.toggle("hidden", branches.length === 0);
+    if (branches.length > 0) {
+      const cx = 110;
+      const cy = 120;
+      const stepY = 200 / Math.max(1, branches.length);
+      const branchPaths = branches
+        .map((br, i) => {
+          const by = 20 + stepY * (i + 0.5);
+          const bx = 340;
+          const label = `${br.range ? `${br.range}: ` : ""}${br.title}`.slice(0, 40);
+          return `
+            <path d="M ${cx + 22} ${cy} C ${cx + 110} ${cy}, ${bx - 100} ${by.toFixed(1)}, ${bx - 14} ${by.toFixed(1)}" fill="none" stroke="${escapeHtml(node.color || "#C39A19")}" stroke-width="2" opacity="0.72" />
+            <circle cx="${bx - 8}" cy="${by.toFixed(1)}" r="6" fill="#D6AB69" stroke="#FBF6EE" stroke-width="2" />
+            <text x="${bx + 6}" y="${by.toFixed(1)}" dominant-baseline="central" font-size="13" fill="#2A241B" font-family="Inter, sans-serif">${escapeHtml(label)}</text>
+          `;
+        })
+        .join("");
+
+      svg.innerHTML = `
+        <circle cx="${cx}" cy="${cy}" r="26" fill="${escapeHtml(node.color || "#C39A19")}" stroke="#FBF6EE" stroke-width="3" />
+        <text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="600" fill="#FFFDF8" font-family="Inter, sans-serif">${escapeHtml(String(node.range || "Punkt").replace(/^Afsnit\s*/i, "").slice(0, 10))}</text>
+        ${branchPaths}
+      `;
+    }
+  }
+
+  if (branches.length === 0) {
+    list.innerHTML = `<p class="empty-hint" style="margin:6px 0;">Ingen fraktale forgreninger endnu. Tryk <strong>+ Tilføj forgrening</strong> for at udfolde del-linjer fra dette punkt.</p>`;
+    return;
+  }
+
+  list.innerHTML = branches
+    .map(
+      (br) => `
+      <article class="philip-branch-card">
+        <div class="philip-branch-head">
+          <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+            ${br.range ? `<span class="badge badge-lang">${escapeHtml(br.range)}</span>` : ""}
+            <h4 class="philip-branch-title">${escapeHtml(br.title)}</h4>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="link-btn" data-ph-edit-br="${escapeHtml(br.id)}">Redigér</button>
+            <button type="button" class="link-btn" style="color:#a8382c;" data-ph-del-br="${escapeHtml(br.id)}">Slet</button>
+          </div>
+        </div>
+        ${br.notes ? `<p class="philip-branch-notes">${escapeHtml(br.notes)}</p>` : ""}
+      </article>
+    `
+    )
+    .join("");
+
+  list.querySelectorAll("[data-ph-edit-br]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const br = (node.branches || []).find((b) => b.id === btn.dataset.phEditBr);
+      if (br) openPhilipBranchForm(br);
+    });
+  });
+
+  list.querySelectorAll("[data-ph-del-br]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      node.branches = (node.branches || []).filter((b) => b.id !== btn.dataset.phDelBr);
+      savePhilipMandala();
+      renderPhilipFractalSection(node);
+      renderPhilipMandala();
+    });
+  });
+}
+
+function openPhilipBranchForm(branch = null) {
+  const form = document.getElementById("philip-branch-form");
+  const rangeEl = document.getElementById("philip-br-range");
+  const titleEl = document.getElementById("philip-br-title");
+  const notesEl = document.getElementById("philip-br-notes");
+  if (!form || !rangeEl || !titleEl || !notesEl) return;
+
+  philipState.editingBranchId = branch ? branch.id : null;
+  rangeEl.value = branch?.range || "";
+  titleEl.value = branch?.title || "";
+  notesEl.value = branch?.notes || "";
+  form.classList.remove("hidden");
+  titleEl.focus();
+}
+
+function closePhilipBranchForm() {
+  document.getElementById("philip-branch-form")?.classList.add("hidden");
+  philipState.editingBranchId = null;
+}
+
+function openPhilipNodeModal(nodeId) {
+  const modal = document.getElementById("philip-modal");
+  const viewBox = document.getElementById("philip-modal-view");
+  const formBox = document.getElementById("philip-node-form");
+  const ringPill = document.getElementById("philip-modal-ring");
+  const mirrorBtn = document.getElementById("philip-modal-mirror-btn");
+  const titleEl = document.getElementById("philip-modal-title");
+  const bodyEl = document.getElementById("philip-modal-body");
+  if (!modal || !viewBox || !formBox) return;
+
+  const node = philipState.data.nodes.find((n) => n.id === nodeId);
+  if (!node) return;
+
+  philipState.activeNodeId = node.id;
+  viewBox.classList.remove("hidden");
+  formBox.classList.add("hidden");
+  closePhilipBranchForm();
+
+  const meta = PHILIP_RING_META[node.ring] || PHILIP_RING_META[3];
+  ringPill.textContent = `${meta.name}${node.range ? ` · ${node.range}` : ""}`;
+  ringPill.style.borderColor = node.color || "#C39A19";
+  titleEl.textContent = node.title;
+  bodyEl.innerHTML = escapeHtml(node.notes || "Ingen noter endnu.").replace(/\n/g, "<br>");
+
+  const mirrorNode = node.mirrorId
+    ? philipState.data.nodes.find((n) => n.id === node.mirrorId)
+    : null;
+  if (mirrorBtn) {
+    if (mirrorNode) {
+      mirrorBtn.textContent = `Spejler ↔ ${mirrorNode.range || mirrorNode.title}`;
+      mirrorBtn.classList.remove("hidden");
+      mirrorBtn.onclick = () => openPhilipNodeModal(mirrorNode.id);
+    } else {
+      mirrorBtn.classList.add("hidden");
+      mirrorBtn.onclick = null;
+    }
+  }
+
+  renderPhilipFractalSection(node);
+  renderPhilipMandala();
+  modal.classList.remove("hidden");
+}
+
+function openPhilipNodeForm(node = null) {
+  const modal = document.getElementById("philip-modal");
+  const viewBox = document.getElementById("philip-modal-view");
+  const formBox = document.getElementById("philip-node-form");
+  const heading = document.getElementById("philip-form-heading");
+  const ringEl = document.getElementById("philip-input-ring");
+  const rangeEl = document.getElementById("philip-input-range");
+  const angleEl = document.getElementById("philip-input-angle");
+  const colorEl = document.getElementById("philip-input-color");
+  const mirrorEl = document.getElementById("philip-input-mirror");
+  const titleEl = document.getElementById("philip-input-title");
+  const notesEl = document.getElementById("philip-input-notes");
+  if (!modal || !formBox) return;
+
+  philipState.editingNodeId = node ? node.id : null;
+  viewBox?.classList.add("hidden");
+  formBox.classList.remove("hidden");
+  heading.textContent = node ? "Redigér punkt på mandalaen" : "Nyt punkt i Filipsevangeliet";
+
+  ringEl.value = String(node ? node.ring : 3);
+  rangeEl.value = node?.range || "";
+  angleEl.value = String(node ? (node.angleDeg ?? 0) : 25);
+  colorEl.value = node?.color || "#2F6F8F";
+  titleEl.value = node?.title || "";
+  notesEl.value = node?.notes || "";
+
+  // Udfyld spejlings-dropdown med øvrige punkter
+  mirrorEl.innerHTML =
+    `<option value="">Ingen spejling</option>` +
+    philipState.data.nodes
+      .filter((n) => !node || n.id !== node.id)
+      .map(
+        (n) =>
+          `<option value="${escapeHtml(n.id)}" ${node?.mirrorId === n.id ? "selected" : ""}>${escapeHtml(
+            `${n.range || ""} — ${n.title}`
+          )}</option>`
+      )
+      .join("");
+
+  modal.classList.remove("hidden");
+  titleEl.focus();
+}
+
+function closePhilipModal() {
+  document.getElementById("philip-modal")?.classList.add("hidden");
+  philipState.activeNodeId = null;
+  philipState.editingNodeId = null;
+  closePhilipBranchForm();
+  renderPhilipMandala();
+}
+
+function initPhilipMandala() {
+  const modal = document.getElementById("philip-modal");
+  const closeBtn = document.getElementById("philip-modal-close");
+  const addNodeBtn = document.getElementById("philip-add-node-btn");
+  const editNodeBtn = document.getElementById("philip-edit-node-btn");
+  const deleteNodeBtn = document.getElementById("philip-delete-node-btn");
+  const nodeForm = document.getElementById("philip-node-form");
+  const formCancelBtn = document.getElementById("philip-form-cancel-btn");
+  const addBranchBtn = document.getElementById("philip-add-branch-btn");
+  const branchForm = document.getElementById("philip-branch-form");
+  const branchCancelBtn = document.getElementById("philip-br-cancel");
+  if (!modal) return;
+
+  closeBtn?.addEventListener("click", closePhilipModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closePhilipModal();
+  });
+
+  addNodeBtn?.addEventListener("click", () => openPhilipNodeForm(null));
+  editNodeBtn?.addEventListener("click", () => {
+    const node = philipState.data.nodes.find((n) => n.id === philipState.activeNodeId);
+    if (node) openPhilipNodeForm(node);
+  });
+
+  deleteNodeBtn?.addEventListener("click", () => {
+    const node = philipState.data.nodes.find((n) => n.id === philipState.activeNodeId);
+    if (!node) return;
+    if (!window.confirm(`Vil du slette "${node.title}" fra mandalaen?`)) return;
+    philipState.data.nodes = philipState.data.nodes
+      .filter((n) => n.id !== node.id)
+      .map((n) => (n.mirrorId === node.id ? { ...n, mirrorId: null } : n));
+    savePhilipMandala();
+    closePhilipModal();
+  });
+
+  formCancelBtn?.addEventListener("click", () => {
+    if (philipState.editingNodeId) {
+      openPhilipNodeModal(philipState.editingNodeId);
+    } else {
+      closePhilipModal();
+    }
+  });
+
+  nodeForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ring = Number(document.getElementById("philip-input-ring")?.value ?? 3);
+    const range = document.getElementById("philip-input-range")?.value.trim() || "";
+    const angleDeg = Number(document.getElementById("philip-input-angle")?.value ?? 0) % 360;
+    const color = document.getElementById("philip-input-color")?.value || "#2F6F8F";
+    const mirrorId = document.getElementById("philip-input-mirror")?.value || null;
+    const title = document.getElementById("philip-input-title")?.value.trim() || "";
+    const notes = document.getElementById("philip-input-notes")?.value.trim() || "";
+    if (!title) return;
+
+    let targetId = philipState.editingNodeId;
+    if (targetId) {
+      const target = philipState.data.nodes.find((n) => n.id === targetId);
+      if (target) {
+        target.ring = ring;
+        target.range = range;
+        target.angleDeg = angleDeg;
+        target.color = color;
+        target.mirrorId = mirrorId;
+        target.title = title;
+        target.notes = notes;
+      }
+    } else {
+      targetId = `philip-${Date.now().toString(36)}`;
+      philipState.data.nodes.push({
+        id: targetId,
+        ring,
+        angleDeg,
+        range,
+        title,
+        color,
+        mirrorId,
+        notes,
+        branches: [],
+      });
+    }
+
+    // Synkronisér gensidig spejling hvis valgt
+    if (mirrorId) {
+      const partner = philipState.data.nodes.find((n) => n.id === mirrorId);
+      if (partner) partner.mirrorId = targetId;
+    }
+
+    savePhilipMandala();
+    renderPhilipMandala();
+    openPhilipNodeModal(targetId);
+  });
+
+  addBranchBtn?.addEventListener("click", () => openPhilipBranchForm(null));
+  branchCancelBtn?.addEventListener("click", closePhilipBranchForm);
+
+  branchForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const node = philipState.data.nodes.find((n) => n.id === philipState.activeNodeId);
+    if (!node) return;
+    const range = document.getElementById("philip-br-range")?.value.trim() || "";
+    const title = document.getElementById("philip-br-title")?.value.trim() || "";
+    const notes = document.getElementById("philip-br-notes")?.value.trim() || "";
+    if (!title) return;
+
+    if (!Array.isArray(node.branches)) node.branches = [];
+    if (philipState.editingBranchId) {
+      const br = node.branches.find((b) => b.id === philipState.editingBranchId);
+      if (br) {
+        br.range = range;
+        br.title = title;
+        br.notes = notes;
+      }
+    } else {
+      node.branches.push({
+        id: `ph-br-${Date.now().toString(36)}`,
+        range,
+        title,
+        notes,
+      });
+    }
+
+    savePhilipMandala();
+    closePhilipBranchForm();
+    renderPhilipFractalSection(node);
+    renderPhilipMandala();
+  });
+
+  renderPhilipMandala();
+}
+
 /* Init */
 function init() {
   songsViewCtrl = createTrackView({
@@ -2829,7 +4856,10 @@ function init() {
   initDetailEvents();
   initStudies();
   initThomasCircle();
+  initAlchemicalCanvas();
+  initPhilipMandala();
   initBibliography();
+  initGlobalSearch();
 
   document.querySelectorAll("[data-nav]").forEach((btn) => {
     btn.addEventListener("click", () => setView(btn.dataset.nav));

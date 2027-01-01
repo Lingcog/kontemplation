@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Logion 49 diagram">
+  <defs>
+    <radialGradient id="bg49" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FDF9F2"/>
+      <stop offset="100%" stop-color="#F6EEE0"/>
+    </radialGradient>
+    <radialGradient id="discGrad" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#F0C77A"/>
+      <stop offset="55%" stop-color="#D98B43"/>
+      <stop offset="100%" stop-color="#B06229"/>
+    </radialGradient>
+    <radialGradient id="aura49" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D6AB69" stop-opacity="0.32"/>
+      <stop offset="70%" stop-color="#D6AB69" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FBF6EE" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur49" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg49)"/>
+
+  <!-- Gylden aura om Riget (centrum) -->
+  <circle cx="600" cy="365" r="245" fill="url(#aura49)"/>
+  <circle cx="600" cy="365" r="195" fill="none" stroke="#8C7A60" stroke-width="2.5" stroke-dasharray="12 12" opacity="0.55"/>
+
+  <!-- Den forenende guld-orange skive (forener modsætninger / én) -->
+  <ellipse cx="600" cy="365" rx="68" ry="118" fill="url(#discGrad)" opacity="0.92" transform="rotate(8 600 365)"/>
+  <ellipse cx="600" cy="365" rx="76" ry="126" fill="none" stroke="#8F5324" stroke-width="2" opacity="0.55" transform="rotate(8 600 365)"/>
+
+  <!-- Nedstigning (venstre bue ned mod verden) -->
+  <path d="M350,275 C270,395 280,555 395,685" fill="none" stroke="#D98B43" stroke-width="5.5" stroke-linecap="round" opacity="0.78"/>
+  <path d="M372,684 L398,689 L397,662" fill="none" stroke="#D98B43" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"/>
+
+  <!-- Opstigning / Returner (højre bue op tilbage til Riget) -->
+  <path d="M805,685 C920,555 930,395 850,275" fill="none" stroke="#C86D32" stroke-width="5.5" stroke-linecap="round" opacity="0.82"/>
+  <path d="M845,302 L849,272 L875,286" fill="none" stroke="#C86D32" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
+
+  <!-- Verden i bunden (jordbue med to mulige veje: splittet vs. forenet) -->
+  <path d="M260,725 C430,785 770,785 940,725" fill="none" stroke="#6E7C6B" stroke-width="18" stroke-linecap="round" opacity="0.22" filter="url(#blur49)"/>
+  <path d="M285,728 C445,782 755,782 915,728" fill="none" stroke="#5A6B5C" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- To små grene ved verden (splittet vs. forenet valg) -->
+  <circle cx="600" cy="758" r="10" fill="#D6AB69"/>
+  <path d="M600,758 C655,745 710,720 770,695" fill="none" stroke="#3F6B4E" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+  <path d="M600,758 C655,775 710,805 765,830" fill="none" stroke="#9B6A6A" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" opacity="0.6"/>
+</svg>

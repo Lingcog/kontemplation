@@ -128,6 +128,111 @@ body {
   color: var(--bg-primary);
 }
 
+/* Diskret global søgeknap & modal */
+.global-search-trigger {
+  background: transparent;
+  border: 1px solid var(--border-soft);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.global-search-trigger svg {
+  width: 15px;
+  height: 15px;
+}
+
+.global-search-trigger:hover {
+  border-color: var(--accent-gold);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.global-search-card {
+  max-width: 680px;
+}
+
+.global-search-help {
+  margin: 0 0 14px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.global-search-help code {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.78rem;
+}
+
+.global-search-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.global-search-item-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.global-search-item-btn:hover {
+  border-color: var(--accent-gold);
+  background: #FFFDF8;
+}
+
+.global-search-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.global-search-item-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.global-search-snippet {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.global-search-snippet mark {
+  background: rgba(195, 154, 25, 0.25);
+  color: var(--text-primary);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
 /* Vedvarende officiel afspillerbjælke */
 .player-dock {
   position: sticky;
@@ -1686,6 +1791,7 @@ body {
 }
 
 @media (max-width: 680px) {
+
   .study-form-grid {
     grid-template-columns: 1fr;
   }
@@ -1706,6 +1812,58 @@ body {
 .badge-read {
   background: rgba(45, 122, 109, 0.14);
   color: #215F54;
+}
+
+/* Kapiteloversigt på publikationssider */
+.biblio-chapters-section {
+  margin: 20px 0 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.biblio-chapters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.biblio-chapter-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.biblio-chapter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.biblio-chapter-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.biblio-chapter-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.biblio-chapter-notes {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
 }
 
 /* Samlinger */
@@ -1789,13 +1947,314 @@ body {
   font-weight: 600;
 }
 
+/* Interaktivt Obsidian-lærred: Alkymisk kort */
+.alc-header-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.alc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.alc-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.alc-zoom-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  min-width: 44px;
+  text-align: center;
+}
+
+.alc-connect-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: rgba(195, 154, 25, 0.14);
+  border: 1px solid rgba(195, 154, 25, 0.45);
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.alc-viewport {
+  position: relative;
+  width: 100%;
+  height: 68vh;
+  min-height: 460px;
+  max-height: 820px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  background-color: #FAF4E8;
+  background-image: radial-gradient(rgba(166, 134, 86, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.alc-viewport.is-panning {
+  cursor: grabbing;
+}
+
+.alc-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.alc-edges-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.alc-nodes-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.alc-node {
+  position: absolute;
+  background: #FFFDF8;
+  border: 2px solid var(--alc-border, #D6AB69);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 16px rgba(45, 35, 22, 0.08);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  cursor: grab;
+  overflow-y: auto;
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+  box-sizing: border-box;
+}
+
+.alc-node::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: var(--alc-tint, rgba(214, 171, 105, 0.08));
+  pointer-events: none;
+}
+
+.alc-node-content {
+  position: relative;
+  z-index: 1;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.alc-node-content mark {
+  background: rgba(214, 171, 105, 0.35);
+  color: var(--text-primary);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.alc-node:hover {
+  box-shadow: 0 8px 24px rgba(45, 35, 22, 0.14);
+}
+
+.alc-node.is-dragging {
+  cursor: grabbing;
+  z-index: 20;
+  box-shadow: 0 14px 32px rgba(45, 35, 22, 0.22);
+}
+
+.alc-node.is-connect-source {
+  box-shadow: 0 0 0 4px rgba(195, 154, 25, 0.55);
+}
+
+.alc-node.is-highlighted {
+  box-shadow: 0 0 0 5px rgba(195, 154, 25, 0.72), 0 12px 28px rgba(45, 35, 22, 0.2);
+  z-index: 15;
+}
+
+.alc-list-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.alc-list-card {
+  background: #FFFDF8;
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--alc-border, #D6AB69);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.alc-list-card:hover {
+  box-shadow: 0 6px 18px rgba(45, 35, 22, 0.08);
+}
+
+.alc-list-card mark {
+  background: rgba(214, 171, 105, 0.35);
+  color: var(--text-primary);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.alc-edges-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.alc-edge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* Filipsevangeliet: Ring-Mandala & Fraktal udfoldelse */
+.philip-legend-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.philip-legend-group-title {
+  margin: 0 0 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.philip-node-dot {
+  cursor: pointer;
+  transition: transform 0.18s ease, filter 0.18s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.philip-node-dot:hover {
+  transform: scale(1.14);
+  filter: drop-shadow(0 0 8px rgba(195, 154, 25, 0.65));
+}
+
+.philip-fractal-section {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.philip-fractal-svg-wrap {
+  margin: 12px 0 14px;
+  background: #FAF4E8;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 10px;
+}
+
+.philip-fractal-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.philip-branches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.philip-branch-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--accent-gold);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.philip-branch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.philip-branch-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.philip-branch-notes {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
 @media (max-width: 680px) {
+  .alc-viewport {
+    height: 58vh;
+    min-height: 360px;
+  }
+
   .topbar-nav {
     display: none;
   }
 
   .topbar-inner {
-    justify-content: center;
+    justify-content: space-between;
+  }
+
+  .global-search-trigger-text {
+    display: none;
   }
 
   .bottom-nav {

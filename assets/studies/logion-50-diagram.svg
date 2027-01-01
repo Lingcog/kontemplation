@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Logion 50 diagram">
+  <defs>
+    <radialGradient id="bg50" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FDF9F2"/>
+      <stop offset="100%" stop-color="#F6EEE0"/>
+    </radialGradient>
+    <radialGradient id="lightSource" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFDF7" stop-opacity="1"/>
+      <stop offset="30%" stop-color="#E7C26B" stop-opacity="0.75"/>
+      <stop offset="70%" stop-color="#D6AB69" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FBF6EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam50" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#E7C26B" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#D6AB69" stop-opacity="0.03"/>
+    </linearGradient>
+    <filter id="blur50" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg50)"/>
+
+  <!-- Lysets kilde øverst -->
+  <circle cx="600" cy="145" r="145" fill="url(#lightSource)"/>
+  <circle cx="600" cy="145" r="18" fill="#FFFDF5" stroke="#D6AB69" stroke-width="3"/>
+
+  <!-- Stråle ned gennem Image & Icon / Paradis -->
+  <polygon points="582,165 618,165 810,410 390,410" fill="url(#beam50)" filter="url(#blur50)"/>
+
+  <!-- Tærskel-bånd: Image and Icon · Paradis -->
+  <line x1="250" y1="365" x2="950" y2="365" stroke="#C0564B" stroke-width="2.5" stroke-dasharray="14 10" opacity="0.65"/>
+  <rect x="260" y="374" width="680" height="72" rx="36" fill="#E7C26B" opacity="0.14"/>
+  <line x1="250" y1="455" x2="950" y2="455" stroke="#C0564B" stroke-width="2.5" stroke-dasharray="14 10" opacity="0.65"/>
+
+  <!-- Løsenordet til venstre: minimalistisk cykel (bevægelse & hvile på samme tid) -->
+  <g transform="translate(265,650)" stroke="#5A6670" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
+    <circle cx="-62" cy="30" r="38"/>
+    <circle cx="62" cy="30" r="38"/>
+    <path d="M-62,30 L-10,-28 L46,-28 L62,30 M-10,-28 L8,30 L-62,30 M46,-28 L8,30"/>
+    <path d="M-24,-34 L4,-34 M38,-46 L56,-46"/>
+  </g>
+  <circle cx="265" cy="650" r="105" fill="none" stroke="#D6AB69" stroke-width="1.8" stroke-dasharray="8 10" opacity="0.5"/>
+
+  <!-- Yin-Yang til højre (Bevægelse & Hvile — Aktiv & Passiv) -->
+  <g transform="translate(755,665)">
+    <circle cx="0" cy="0" r="112" fill="#FBF6EE" stroke="#5A6670" stroke-width="3.5"/>
+    <path d="M0,-112 A112,112 0 0,1 0,112 A56,56 0 0,1 0,0 A56,56 0 0,0 0,-112 Z" fill="#63788A" opacity="0.82"/>
+    <circle cx="0" cy="-56" r="15" fill="#63788A" opacity="0.85"/>
+    <circle cx="0" cy="56" r="15" fill="#C0564B" opacity="0.9"/>
+  </g>
+
+  <!-- Tilbagevendende bue fra Yin-Yang op til Lysets Kilde -->
+  <path d="M895,695 C1065,570 1075,250 765,155" fill="none" stroke="#8C7A60" stroke-width="3.5" stroke-linecap="round" opacity="0.62"/>
+  <path d="M788,144 L762,154 L778,176" fill="none" stroke="#8C7A60" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.62"/>
+</svg>

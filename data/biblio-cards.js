@@ -2,6 +2,40 @@
 // Samme struktur som data/logia-cards.js (@thomas), nøglet på bogens slug.
 
 export const BIBLIO_CARDS = {
+  "bourgeault-the-wisdom-way-of-knowing": {
+    summaryTitle: "Om værket — The Wisdom Way of Knowing",
+    summaryPoints: [
+      "Cynthia Bourgeault introducerer den kristne visdomstradition som en helhedsorienteret erkendelsesvej, hvor intellekt, krop og hjerte virker sammen.",
+      "Klik på et kapitel nedenfor for at tilføje dine egne noter, citater eller diagrammer/akvareller (ligesom i @thomas).",
+    ],
+    chapters: [
+      {
+        id: "wwk-1",
+        number: "Kap. 1",
+        title: "Hvad er Visdom? (The Wisdom Tradition)",
+        notes: "Forskellen mellem information og transformation — visdom som en hel måde at erkende og leve på.",
+      },
+      {
+        id: "wwk-2",
+        number: "Kap. 2",
+        title: "De tre centre: Hoved, hjerte og krop",
+        notes: "Hvordan de tre erkendelsescentre bringes i samklang i stedet for at lade hovedet styre alene.",
+      },
+      {
+        id: "wwk-3",
+        number: "Kap. 3",
+        title: "Hjertets opvågning (The Eye of the Heart)",
+        notes: "Hjertet som et organ for åndelig perception og direkte nærvær.",
+      },
+      {
+        id: "wwk-4",
+        number: "Kap. 4",
+        title: "Kontemplativ praksis: Centrerende bøn, Lectio Divina & sang",
+        notes: "Konkrete praksisser der forankrer visdommen i hverdagen: stilhed, bøn, sang (chant) og bevidst nærvær.",
+      },
+    ],
+    cards: [],
+  },
   "a-monk-of-the-west-christianity-and-the-doctrine-of-non-dualism": {
     summaryTitle: "Bogens hovedidé i hverdagsdansk",
     summaryPoints: [
@@ -81,5 +115,45 @@ Derfor kan »person« ikke være det allersidste ord om den uendelige Gud, som i
         ],
       },
     ],
+  },
+
+  "bauman-temple-mysteries-gospel-of-philip": {
+    summaryTitle: "Overblik — Temple Mysteries: A Spiritual Commentary on the Gospel of Philip",
+    summaryPoints: [
+      "Åndelig kommentar til Filipsevangeliet opdelt i 72 tekstafsnit (TA1–TA72).",
+      "Læser evangeliet som en »hellig topografi« (som et levende persisk tæppe omkring et centralt motiv) opbygget efter Mary Douglas' ring-komposition (Thinking in Circles) og spiral (helikos tropon).",
+      "Bevægelsen går fra omkredsen ind mod det essentielle Centrum (seksstjernen, øjet og flammen) og folder sig derefter ud igen i spejlinger og fraktale forgreninger.",
+    ],
+    chapters: [
+      {
+        id: "tm-ch-1",
+        number: "Indledning",
+        title: "Mapping a Sacred Topography & Revelations from Circle Writing",
+        notes:
+          "• Filipsevangeliet er ikke lineært, men cirkulært, fraktalt og spiralformet (helikos tropon).\n• Bygger på Mary Douglas' ring-komposition (Thinking in Circles, 2007): det dybeste budskab hviler i Centrum, omgivet af spejlende ringe.",
+      },
+      {
+        id: "tm-ch-2",
+        number: "TA1–TA32",
+        title: "Den indadgående spiral — fra yderkanten mod Centrum",
+        notes:
+          "Tilføj dine løbende noter og diagrammer for tekstafsnit TA1–TA32 (navne, opstandelse, de fem mysterier og salvelsen).",
+      },
+      {
+        id: "tm-ch-3",
+        number: "TA33–TA40",
+        title: "Centrum — Brudekammeret, Sandhed & Lyset",
+        notes:
+          "Tilføj dine noter til det centrale knudepunkt i ring-kompositionen.",
+      },
+      {
+        id: "tm-ch-4",
+        number: "TA41–TA72",
+        title: "Den udadgående spiral — spejlinger & kulmination",
+        notes:
+          "Tilføj dine noter for de afsluttende tekstafsnit TA41–TA72, der spejler begyndelsen og samler den kosmiske vision.",
+      },
+    ],
+    cards: [],
   },
 };

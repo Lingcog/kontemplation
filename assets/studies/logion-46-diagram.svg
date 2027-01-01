@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Logion 46 diagram">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FDF9F2"/>
+      <stop offset="100%" stop-color="#F7EFE2"/>
+    </radialGradient>
+    <radialGradient id="heartGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D6AB69" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#D6AB69" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#D6AB69" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="heartFill" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#E0735B"/>
+      <stop offset="55%" stop-color="#C84E3B"/>
+      <stop offset="100%" stop-color="#9E3326"/>
+    </radialGradient>
+    <radialGradient id="skyWash" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#7BA7C7" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#D6AB69" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FBF6EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="streamGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5B85A6" stop-opacity="0.12"/>
+      <stop offset="50%" stop-color="#5B85A6" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#8AB2CE" stop-opacity="0.10"/>
+    </linearGradient>
+    <filter id="softBlur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Varm creme-pergament baggrund -->
+  <rect width="1200" height="900" fill="url(#bg)"/>
+
+  <!-- Blød himmel- og undren-akvarelvask øverst til højre -->
+  <ellipse cx="810" cy="300" rx="290" ry="210" fill="url(#skyWash)" filter="url(#softBlur)"/>
+
+  <!-- Strålende guldglorie omkring hjertet -->
+  <circle cx="560" cy="590" r="230" fill="url(#heartGlow)"/>
+  <circle cx="560" cy="590" r="145" fill="none" stroke="#D6AB69" stroke-width="2" stroke-dasharray="10 10" opacity="0.65"/>
+  <circle cx="560" cy="590" r="195" fill="none" stroke="#C39A19" stroke-width="1.4" stroke-dasharray="6 14" opacity="0.42"/>
+
+  <!-- Ydmyg vandstrøm fra nederst til venstre (Johannes Døbers indstilling) -->
+  <path d="M110,730 C210,700 280,680 370,645 C425,624 455,610 495,600" fill="none" stroke="url(#streamGrad)" stroke-width="46" stroke-linecap="round" filter="url(#softBlur)"/>
+  <path d="M125,725 C225,695 295,675 385,640 C430,622 458,610 495,600" fill="none" stroke="#6E99B8" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <path d="M150,750 C245,720 315,698 400,664" fill="none" stroke="#8AB2CE" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Ranke og vindrueklase øverst til venstre (God frugt) -->
+  <path d="M150,175 C240,165 325,180 415,210" fill="none" stroke="#6E825E" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+  <path d="M265,175 C245,140 210,128 195,152 C215,175 245,185 265,175 Z" fill="#7D9669" opacity="0.65"/>
+  <path d="M315,182 C340,148 378,150 382,175 C358,192 332,192 315,182 Z" fill="#6F8A5B" opacity="0.6"/>
+  <!-- Druer -->
+  <g fill="#5C4978" opacity="0.88">
+    <circle cx="285" cy="212" r="15"/>
+    <circle cx="310" cy="216" r="15"/>
+    <circle cx="334" cy="222" r="14"/>
+    <circle cx="294" cy="238" r="15"/>
+    <circle cx="318" cy="242" r="15"/>
+    <circle cx="340" cy="246" r="13"/>
+    <circle cx="305" cy="264" r="14"/>
+    <circle cx="328" cy="268" r="14"/>
+    <circle cx="316" cy="292" r="13"/>
+    <circle cx="316" cy="314" r="11"/>
+  </g>
+  <g fill="#A895C4" opacity="0.45">
+    <circle cx="281" cy="208" r="4"/>
+    <circle cx="306" cy="212" r="4"/>
+    <circle cx="290" cy="234" r="4"/>
+    <circle cx="314" cy="238" r="4"/>
+    <circle cx="301" cy="260" r="3.5"/>
+  </g>
+
+  <!-- Hjertet i centrum -->
+  <path d="M560,675 C560,675 452,605 452,536 C452,496 482,468 518,468 C540,468 553,480 560,494 C567,480 580,468 602,468 C638,468 668,496 668,536 C668,605 560,675 560,675 Z" fill="url(#heartFill)" opacity="0.93"/>
+  <path d="M510,494 C490,496 476,514 478,536" fill="none" stroke="#F6CBBF" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Opadstigende dåbsdråber & lysstjerner (Metanoia, anden dåb, barnesind, undere) -->
+  <g fill="#6E99B8" opacity="0.58">
+    <path d="M685,435 C685,435 671,455 671,464 C671,472 677,478 685,478 C693,478 699,472 699,464 C699,455 685,435 685,435 Z"/>
+    <path d="M745,355 C745,355 733,372 733,380 C733,387 738,392 745,392 C752,392 757,387 757,380 C757,372 745,355 745,355 Z"/>
+    <path d="M635,345 C635,345 625,360 625,367 C625,373 629,377 635,377 C641,377 645,373 645,367 C645,360 635,345 635,345 Z"/>
+    <path d="M815,275 C815,275 805,290 805,296 C805,302 809,306 815,306 C821,306 825,302 825,296 C825,290 815,275 815,275 Z"/>
+  </g>
+
+  <!-- Guld-gnister & stjerner (Guds rige — en verden fuld af undere) -->
+  <g fill="#C39A19" opacity="0.82">
+    <circle cx="860" cy="210" r="5"/>
+    <circle cx="920" cy="285" r="4"/>
+    <circle cx="770" cy="215" r="3.5"/>
+    <circle cx="885" cy="395" r="4.5"/>
+    <circle cx="795" cy="465" r="4"/>
+    <circle cx="945" cy="485" r="3.5"/>
+    <circle cx="845" cy="575" r="5"/>
+    <path d="M880,245 L884,257 L896,261 L884,265 L880,277 L876,265 L864,261 L876,257 Z"/>
+    <path d="M775,295 L778,304 L787,307 L778,310 L775,319 L772,310 L763,307 L772,304 Z"/>
+    <path d="M895,525 L898,534 L907,537 L898,540 L895,549 L892,540 L883,537 L892,534 Z"/>
+  </g>
+
+  <!-- Blød gylden bue omkring "Guds rige — glæde, fred, harmoni" -->
+  <path d="M685,685 C775,655 855,610 920,545" fill="none" stroke="#D6AB69" stroke-width="2.5" stroke-dasharray="12 10" opacity="0.65"/>
+</svg>

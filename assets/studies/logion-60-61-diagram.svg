@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Logion 60-61 diagram">
+  <defs>
+    <radialGradient id="bg60" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FDF9F2"/>
+      <stop offset="100%" stop-color="#F6EEE0"/>
+    </radialGradient>
+    <radialGradient id="light60" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F3D683" stop-opacity="0.65"/>
+      <stop offset="65%" stop-color="#D6AB69" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FBF6EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow60" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4A4E54" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FBF6EE" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur60" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg60)"/>
+
+  <!-- Fælles fysisk virkeligheds-linje i bunden -->
+  <line x1="140" y1="705" x2="1060" y2="705" stroke="#8C7E6B" stroke-width="2.5" opacity="0.5"/>
+
+  <!-- VENSTRE: Opslugt / Spist / Fragmenteret / Ego overskygger -->
+  <ellipse cx="295" cy="495" rx="165" ry="180" fill="url(#shadow60)" filter="url(#blur60)"/>
+  <circle cx="295" cy="415" r="26" fill="#4E545C" opacity="0.82"/>
+  <path d="M295,445 C272,455 264,500 268,565 L322,565 C326,500 318,455 295,445 Z" fill="#4E545C" opacity="0.72"/>
+  <path d="M276,565 L268,660 M314,565 L322,660" stroke="#4E545C" stroke-width="10" stroke-linecap="round" opacity="0.72"/>
+  <!-- Fragmenterede skygge-buer om ego -->
+  <path d="M195,525 C225,475 265,610 325,585 C365,565 390,520 405,545" fill="none" stroke="#5A6068" stroke-width="3" stroke-dasharray="10 8" opacity="0.65"/>
+
+  <!-- HØJRE: Liv / Ikke spist / Lys / Enhed / Father (Kilde) -->
+  <!-- Faderen / Kilden øverst til højre -->
+  <circle cx="940" cy="200" r="115" fill="url(#light60)"/>
+  <circle cx="940" cy="200" r="20" fill="#FFFDF8" stroke="#D6AB69" stroke-width="3.5"/>
+
+  <!-- Lysstråler ned mod den åbne, levende skikkelse -->
+  <g stroke="#D6AB69" stroke-linecap="round" opacity="0.72">
+    <line x1="910" y1="225" x2="770" y2="410" stroke-width="5"/>
+    <line x1="935" y1="235" x2="805" y2="430" stroke-width="5.5"/>
+    <line x1="960" y1="240" x2="840" y2="450" stroke-width="4.5"/>
+  </g>
+
+  <!-- Levende, hel skikkelse (Liv + Åbne øjne / Lys) -->
+  <circle cx="760" cy="510" r="165" fill="url(#light60)"/>
+  <circle cx="760" cy="415" r="28" fill="#4E7A5D" opacity="0.88"/>
+  <path d="M760,448 C735,456 726,505 730,568 L790,568 C794,505 785,456 760,448 Z" fill="#4E7A5D" opacity="0.78"/>
+  <path d="M740,568 L732,665 M780,568 L788,665" stroke="#4E7A5D" stroke-width="10" stroke-linecap="round" opacity="0.78"/>
+  <circle cx="760" cy="510" r="128" fill="none" stroke="#C39A19" stroke-width="2.5" stroke-dasharray="10 9" opacity="0.7"/>
+</svg>

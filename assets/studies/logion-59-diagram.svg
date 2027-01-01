@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Logion 59 diagram">
+  <defs>
+    <radialGradient id="bg59" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FDF9F2"/>
+      <stop offset="100%" stop-color="#F6EEE0"/>
+    </radialGradient>
+    <radialGradient id="nuHeart59" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#E27A62"/>
+      <stop offset="60%" stop-color="#C84E3B"/>
+      <stop offset="100%" stop-color="#9A3024"/>
+    </radialGradient>
+    <radialGradient id="mistRight59" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#8B7DA3" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#FBF6EE" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur59" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg59)"/>
+
+  <!-- Vertikal skillelinje & Porten (Døden) i midten -->
+  <line x1="635" y1="310" x2="635" y2="810" stroke="#75668A" stroke-width="2.5" stroke-dasharray="10 10" opacity="0.6"/>
+  <rect x="560" y="135" width="150" height="175" rx="75" fill="#75668A" fill-opacity="0.12" stroke="#75668A" stroke-width="3.5" opacity="0.78"/>
+  <line x1="560" y1="310" x2="710" y2="310" stroke="#75668A" stroke-width="3.5" opacity="0.78"/>
+
+  <!-- Venstre: Livet i denne verden — Hjertet (Først føle) + NU (Forlænge koncentration) -->
+  <circle cx="275" cy="525" r="155" fill="none" stroke="#C84E3B" stroke-width="2" stroke-dasharray="10 10" opacity="0.45"/>
+  <circle cx="275" cy="525" r="112" fill="none" stroke="#6E99B8" stroke-width="2" opacity="0.42"/>
+  <circle cx="275" cy="525" r="72" fill="#E7C26B" opacity="0.22" filter="url(#blur59)"/>
+  <path d="M275,568 C275,568 220,534 220,502 C220,482 235,468 253,468 C264,468 271,474 275,481 C279,474 286,468 297,468 C315,468 330,482 330,502 C330,534 275,568 275,568 Z" fill="url(#nuHeart59)" opacity="0.93"/>
+
+  <!-- NU-punktet mellem hjertet og porten -->
+  <circle cx="485" cy="525" r="48" fill="#E7C26B" opacity="0.34" filter="url(#blur59)"/>
+  <circle cx="485" cy="525" r="24" fill="#FFFDF8" stroke="#C84E3B" stroke-width="3.5"/>
+  <circle cx="485" cy="525" r="8" fill="#C84E3B"/>
+  <line x1="355" y1="525" x2="452" y2="525" stroke="#C39A19" stroke-width="3" stroke-dasharray="7 7" opacity="0.72"/>
+
+  <!-- Højre: Livet i det næste (blød tåge — svært at lære der) -->
+  <ellipse cx="920" cy="500" rx="210" ry="185" fill="url(#mistRight59)" filter="url(#blur59)"/>
+  <path d="M520,510 C605,475 700,460 795,460" fill="none" stroke="#75668A" stroke-width="2.5" stroke-dasharray="8 8" opacity="0.6"/>
+</svg>

@@ -55,6 +55,14 @@ export const BIBLIOGRAPHY = [
     "citation": "Bauman, Lynn C., Ward J. Bauman & Cynthia Bourgeault. The Luminous Gospels: Thomas, Mary Magdalene, and Philip (2008)"
   },
   {
+    "slug": "bauman-temple-mysteries-gospel-of-philip",
+    "categoryId": "cat-1",
+    "author": "Bauman, Lynn C.",
+    "title": "Temple Mysteries: A Spiritual Commentary on the Gospel of Philip",
+    "year": "",
+    "citation": "Bauman, Lynn C. Temple Mysteries: A Spiritual Commentary on the Gospel of Philip"
+  },
+  {
     "slug": "bauman-lynn-c-the-gospel-of-thomas-wisdom-of-the-twin",
     "categoryId": "cat-1",
     "author": "",
@@ -469,6 +477,14 @@ export const BIBLIOGRAPHY = [
     "title": "The Church of the East: An Illustrated History of Assyrian Christianity",
     "year": "2008",
     "citation": "Baumer, Christoph. The Church of the East: An Illustrated History of Assyrian Christianity (2008)"
+  },
+  {
+    "slug": "bourgeault-the-wisdom-way-of-knowing",
+    "categoryId": "cat-3",
+    "author": "Bourgeault, Cynthia",
+    "title": "The Wisdom Way of Knowing: Reclaiming an Ancient Tradition to Awaken the Heart",
+    "year": "2003",
+    "citation": "Bourgeault, Cynthia. The Wisdom Way of Knowing: Reclaiming an Ancient Tradition to Awaken the Heart (2003)"
   },
   {
     "slug": "bourgeault-the-wisdom-jesus",

@@ -2,6 +2,13 @@
 <html lang="da">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var p = window.location.pathname;
+        var base = p === "/kontemplation" || p.startsWith("/kontemplation/") ? "/kontemplation/" : "/";
+        document.write('<base href="' + base + '">');
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -44,6 +51,19 @@
             <button class="nav-link" data-nav="studies">Studier</button>
             <button class="nav-link" data-nav="bibliography">Bibliografi</button>
           </nav>
+          <button
+            type="button"
+            id="global-search-open-btn"
+            class="global-search-trigger"
+            aria-label="Søg i hele appen (⌘K)"
+            title="Søg i hele appen (⌘K)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5"></path>
+            </svg>
+            <span class="global-search-trigger-text">Søg</span>
+          </button>
         </div>
       </header>
 
@@ -444,6 +464,90 @@
             </div>
           </section>
 
+          <!-- Interaktivt Obsidian-lærred: Alkymisk kort -->
+          <section id="alchemical-canvas-section" class="thomas-circle-card hidden" aria-labelledby="alc-canvas-title">
+            <div class="thomas-circle-header">
+              <div>
+                <p class="eyebrow">Interaktivt Obsidian-lærred · Redigerbart</p>
+                <h2 id="alc-canvas-title" class="thomas-circle-title">Alkymisk kort</h2>
+                <p class="thomas-circle-desc">
+                  Træk i baggrunden for at panorere, scroll eller brug knapperne for at zoome. Klik på et kort for at redigere tekst og farve — eller træk et kort for at flytte det. Alt gemmes lokalt og kan eksporteres direkte som <code>.canvas</code> til Obsidian.
+                </p>
+              </div>
+              <div class="alc-header-actions">
+                <button type="button" id="alc-add-node-btn" class="btn btn-primary btn-sm">+ Nyt kort</button>
+                <button type="button" id="alc-connect-btn" class="btn btn-secondary btn-sm">+ Forbindelse</button>
+              </div>
+            </div>
+
+            <div class="alc-toolbar">
+              <div class="alc-toolbar-group">
+                <button type="button" id="alc-mode-canvas" class="lang-pill is-active">Kortvisning</button>
+                <button type="button" id="alc-mode-list" class="lang-pill">Listevisning</button>
+              </div>
+              <div class="alc-toolbar-group" id="alc-zoom-controls">
+                <button type="button" id="alc-zoom-out" class="player-action-btn" title="Zoom ud" aria-label="Zoom ud">−</button>
+                <span id="alc-zoom-label" class="alc-zoom-label">100%</span>
+                <button type="button" id="alc-zoom-in" class="player-action-btn" title="Zoom ind" aria-label="Zoom ind">+</button>
+                <button type="button" id="alc-fit-btn" class="player-action-btn" title="Tilpas hele kortet">Tilpas</button>
+              </div>
+              <div class="alc-toolbar-group">
+                <button type="button" id="alc-export-btn" class="link-btn">Eksportér .canvas</button>
+                <label class="link-btn" style="cursor:pointer;">
+                  Importér .canvas
+                  <input type="file" id="alc-import-input" accept=".canvas,.json" class="hidden" />
+                </label>
+                <button type="button" id="alc-reset-btn" class="link-btn">Nulstil</button>
+              </div>
+            </div>
+
+            <div id="alc-connect-banner" class="alc-connect-banner hidden">
+              <span id="alc-connect-msg">Klik på det første kort (fra), og derefter på det andet kort (til) for at oprette en forbindelse.</span>
+              <button type="button" id="alc-connect-cancel" class="link-btn">Annullér</button>
+            </div>
+
+            <div id="alc-viewport" class="alc-viewport" tabindex="0" aria-label="Alkymisk kort lærred">
+              <div id="alc-stage" class="alc-stage">
+                <svg id="alc-edges-svg" class="alc-edges-svg" aria-hidden="true"></svg>
+                <div id="alc-nodes-layer" class="alc-nodes-layer"></div>
+              </div>
+            </div>
+
+            <div id="alc-list-view" class="alc-list-view hidden"></div>
+          </section>
+
+          <!-- Interaktiv Ring-Mandala & Fraktal udfoldelse: Filipsevangeliet -->
+          <section id="philip-mandala-section" class="thomas-circle-card hidden" aria-labelledby="philip-mandala-title">
+            <div class="thomas-circle-header">
+              <div>
+                <p class="eyebrow">Hellig topografi · Ring-komposition, spiral &amp; fraktal udfoldelse (TA1–TA72)</p>
+                <h2 id="philip-mandala-title" class="thomas-circle-title">Filipsevangeliet</h2>
+                <p class="thomas-circle-desc">
+                  Bevægelsen går fra yderkanten ind mod det essentielle <strong>Centrum</strong> langs spiralen (<em>helikos tropon</em>) og folder sig derefter ud igen i spejlinger og fraktale forgreninger. Hold musen over eller klik på et punkt for at se dets spejling og åbne forgreningerne.
+                </p>
+              </div>
+              <button type="button" id="philip-add-node-btn" class="btn btn-primary btn-sm">
+                + Nyt punkt / tema
+              </button>
+            </div>
+
+            <div class="thomas-circle-layout">
+              <div class="thomas-svg-wrap">
+                <svg
+                  id="philip-mandala-svg"
+                  class="thomas-circle-svg"
+                  viewBox="0 0 640 640"
+                  role="img"
+                  aria-label="Interaktiv ring-mandala og spiral for Filipsevangeliet"
+                ></svg>
+              </div>
+              <div class="thomas-legend-panel">
+                <h3 class="thomas-legend-heading">Ringe &amp; Centrum</h3>
+                <div id="philip-legend-list" class="philip-legend-groups"></div>
+              </div>
+            </div>
+          </section>
+
           <!-- Aktiv underfane-header + handlinger -->
           <div class="studies-toolbar">
             <div class="studies-type-filters" id="studies-type-filters">
@@ -632,6 +736,50 @@
               <div id="biblio-cards-stage"></div>
             </div>
 
+            <!-- Kapiteloversigt (imiterer @thomas med kapitler, noter og diagrammer pr. kapitel) -->
+            <div id="biblio-chapters-section" class="biblio-chapters-section">
+              <div class="lyrics-section-head">
+                <h2>Kapiteloversigt</h2>
+                <button type="button" id="biblio-add-chapter-btn" class="btn btn-secondary btn-sm">
+                  + Tilføj kapitel
+                </button>
+              </div>
+              <div id="biblio-chapters-list" class="biblio-chapters-list"></div>
+
+              <form id="biblio-chapter-form" class="study-form-card hidden" style="margin-top:14px;">
+                <div class="lyrics-section-head">
+                  <h3 id="biblio-chapter-form-heading" style="margin:0;font-family:var(--font-serif);font-size:1.35rem;">Nyt kapitel</h3>
+                  <span class="badge badge-platform">Gemmes lokalt</span>
+                </div>
+                <div class="study-form-grid">
+                  <label class="editor-field">
+                    <span>Kapitel nr. / del</span>
+                    <input type="text" id="biblio-ch-num" class="search-input study-plain-input" placeholder="F.eks. Kap. 1" required />
+                  </label>
+                  <label class="editor-field">
+                    <span>Kapiteltitel</span>
+                    <input type="text" id="biblio-ch-title" class="search-input study-plain-input" placeholder="F.eks. Hjertets opvågning" required />
+                  </label>
+                </div>
+                <label class="editor-field">
+                  <span>Noter til kapitlet</span>
+                  <textarea id="biblio-ch-notes" rows="5" class="editor-textarea" placeholder="Skriv nøglepunkter, citater eller opsummering for kapitlet..."></textarea>
+                </label>
+                <label class="editor-field">
+                  <span>Diagram / visuel skitse til kapitlet (valgfrit)</span>
+                  <input type="file" id="biblio-ch-image" accept="image/*" class="study-file-input" />
+                  <div id="biblio-ch-preview-wrap" class="study-image-preview-wrap hidden">
+                    <img id="biblio-ch-preview" class="study-image-preview" src="" alt="Forhåndsvisning" />
+                    <button type="button" id="biblio-ch-remove-img" class="link-btn">Fjern billede</button>
+                  </div>
+                </label>
+                <div class="editor-actions">
+                  <button type="submit" class="btn btn-primary">Gem kapitel</button>
+                  <button type="button" id="biblio-ch-cancel" class="btn btn-secondary">Annullér</button>
+                </div>
+              </form>
+            </div>
+
             <!-- Personlige noter & diagrammer (gemmes lokalt) -->
             <div id="biblio-notes-display" class="detail-lyrics-display">
               <div class="lyrics-section-head">
@@ -765,6 +913,216 @@
           <span>Bibliografi</span>
         </button>
       </nav>
+    </div>
+
+    <!-- Diskret global søgning i hele appen -->
+    <div id="global-search-modal" class="thomas-modal hidden" role="dialog" aria-modal="true" aria-label="Søg i hele appen">
+      <div class="thomas-modal-card global-search-card">
+        <div class="thomas-modal-top">
+          <span class="eyebrow" style="margin:0;">Søg i hele appen</span>
+          <button type="button" id="global-search-close-btn" class="player-action-btn" aria-label="Luk søgning">
+            ✕ Luk
+          </button>
+        </div>
+
+        <div class="search-wrap" style="margin-bottom:10px;">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input
+            type="search"
+            id="global-search-input"
+            class="search-input"
+            placeholder="Søg i sange, tekster, ikoner, Thomasevangeliet, studier og bibliografi..."
+            autocomplete="off"
+          />
+        </div>
+
+        <p class="global-search-help">
+          Delord virker automatisk (f.eks. <code>alkym</code> eller <code>alkym*</code>) ·
+          Boolesk: <code>OG</code> (eller mellemrum), <code>ELLER</code> / <code>|</code>, <code>-ord</code> (udeluk), <code>"frase"</code>
+        </p>
+
+        <div id="global-search-meta" class="results-meta hidden" style="margin-bottom:10px;">
+          <span id="global-search-count"></span>
+        </div>
+
+        <ul id="global-search-results" class="global-search-results"></ul>
+      </div>
+    </div>
+
+    <!-- Modal til redigering af kort i Alkymisk kort -->
+    <div id="alc-node-modal" class="thomas-modal hidden" role="dialog" aria-modal="true" aria-labelledby="alc-modal-heading">
+      <div class="thomas-modal-card" style="max-width:620px;">
+        <div class="thomas-modal-top">
+          <span class="eyebrow" style="margin:0;">Alkymisk kort</span>
+          <button type="button" id="alc-modal-close" class="player-action-btn" aria-label="Luk vindue">
+            ✕ Luk
+          </button>
+        </div>
+
+        <form id="alc-node-form">
+          <h2 id="alc-modal-heading" class="thomas-modal-title" style="margin-bottom:14px;">Redigér kort</h2>
+
+          <label class="editor-field">
+            <span>Indhold (understøtter **fed**, *kursiv* og ==fremhævet==)</span>
+            <textarea id="alc-input-text" rows="7" class="editor-textarea" required placeholder="Skriv kortets tekst..."></textarea>
+          </label>
+
+          <div class="study-form-grid">
+            <label class="editor-field">
+              <span>Farve</span>
+              <select id="alc-input-color" class="select-input">
+                <option value="3">Guld / Okker (standard)</option>
+                <option value="2">Varm rav / Orange</option>
+                <option value="1">Terrakotta / Rød</option>
+                <option value="4">Salvie / Grøn</option>
+                <option value="5">Petroleumsblå / Cyan</option>
+                <option value="6">Dyb blomme / Violet</option>
+                <option value="#f5ec00">Citrongul (Citrinxia)</option>
+              </select>
+            </label>
+            <label class="editor-field">
+              <span>Bredde (px)</span>
+              <input type="number" id="alc-input-width" class="search-input study-plain-input" min="180" max="900" step="20" value="420" />
+            </label>
+          </div>
+
+          <div id="alc-edges-manage" class="alc-edges-manage hidden">
+            <p class="eyebrow" style="margin:12px 0 6px;">Forbindelser fra / til dette kort</p>
+            <ul id="alc-edges-list" class="alc-edges-list"></ul>
+          </div>
+
+          <div class="editor-actions" style="margin-top:16px;justify-content:space-between;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">Gem kort</button>
+              <button type="button" id="alc-modal-cancel" class="btn btn-secondary">Annullér</button>
+            </div>
+            <button type="button" id="alc-delete-node-btn" class="link-btn" style="color:#a8382c;">Slet kort</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal til Filipsevangeliet: punktvisning, fraktal udfoldelse & redigering -->
+    <div id="philip-modal" class="thomas-modal hidden" role="dialog" aria-modal="true" aria-labelledby="philip-modal-title">
+      <div class="thomas-modal-card">
+        <div class="thomas-modal-top">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="philip-modal-ring" class="thomas-range-pill">Centrum</span>
+            <button type="button" id="philip-modal-mirror-btn" class="link-btn hidden"></button>
+          </div>
+          <button type="button" id="philip-modal-close" class="player-action-btn" aria-label="Luk vindue">
+            ✕ Luk
+          </button>
+        </div>
+
+        <!-- Visning + fraktal udfoldelse -->
+        <div id="philip-modal-view">
+          <h2 id="philip-modal-title" class="thomas-modal-title"></h2>
+          <div id="philip-modal-body" class="thomas-modal-body"></div>
+
+          <!-- Fraktal udfoldelse (radialt mini-kort + forgreninger) -->
+          <div class="philip-fractal-section">
+            <div class="lyrics-section-head">
+              <div>
+                <p class="eyebrow" style="margin:0 0 2px;">Fraktal udfoldelse</p>
+                <h3 style="margin:0;font-family:var(--font-serif);font-size:1.35rem;">Linjer &amp; forgreninger fra dette punkt</h3>
+              </div>
+              <button type="button" id="philip-add-branch-btn" class="btn btn-secondary btn-sm">
+                + Tilføj forgrening
+              </button>
+            </div>
+
+            <div id="philip-fractal-svg-wrap" class="philip-fractal-svg-wrap hidden">
+              <svg id="philip-fractal-svg" viewBox="0 0 640 240" role="img" aria-label="Fraktal forgrening"></svg>
+            </div>
+
+            <div id="philip-branches-list" class="philip-branches-list"></div>
+
+            <form id="philip-branch-form" class="study-form-card hidden" style="margin-top:12px;">
+              <div class="study-form-grid">
+                <label class="editor-field">
+                  <span>Tekstafsnit (valgfrit)</span>
+                  <input type="text" id="philip-br-range" class="search-input study-plain-input" placeholder="F.eks. TA36" />
+                </label>
+                <label class="editor-field">
+                  <span>Titel på forgrening</span>
+                  <input type="text" id="philip-br-title" class="search-input study-plain-input" placeholder="F.eks. Sandhed gennem billeder" required />
+                </label>
+              </div>
+              <label class="editor-field">
+                <span>Noter</span>
+                <textarea id="philip-br-notes" rows="4" class="editor-textarea" placeholder="Skriv nøglepunkter, citater eller symboler..."></textarea>
+              </label>
+              <div class="editor-actions">
+                <button type="submit" class="btn btn-primary">Gem forgrening</button>
+                <button type="button" id="philip-br-cancel" class="btn btn-secondary">Annullér</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="editor-actions" style="margin-top:18px;justify-content:space-between;">
+            <button type="button" id="philip-edit-node-btn" class="btn btn-secondary btn-sm">Redigér punkt</button>
+            <button type="button" id="philip-delete-node-btn" class="link-btn" style="color:#a8382c;">Slet punkt</button>
+          </div>
+        </div>
+
+        <!-- Formular til oprettelse / redigering af punkt på mandalaen -->
+        <form id="philip-node-form" class="hidden">
+          <h2 id="philip-form-heading" class="thomas-modal-title" style="margin-bottom:14px;">Nyt punkt i Filipsevangeliet</h2>
+
+          <div class="study-form-grid">
+            <label class="editor-field">
+              <span>Ring / lag</span>
+              <select id="philip-input-ring" class="select-input">
+                <option value="0">Centrum (Det essentielle)</option>
+                <option value="1">Indre ring (Tærskel til Centrum)</option>
+                <option value="2">Mellemring (Billeder &amp; Sakramenter)</option>
+                <option value="3" selected>Ydre ring (Indgang / Kulmination)</option>
+              </select>
+            </label>
+            <label class="editor-field">
+              <span>Tekstafsnit (TA1–TA72)</span>
+              <input type="text" id="philip-input-range" class="search-input study-plain-input" placeholder="F.eks. TA1–TA8" required />
+            </label>
+          </div>
+
+          <div class="study-form-grid">
+            <label class="editor-field">
+              <span>Placering på ringen (0–360°)</span>
+              <input type="number" id="philip-input-angle" class="search-input study-plain-input" min="0" max="359" value="25" />
+            </label>
+            <label class="editor-field">
+              <span>Farve</span>
+              <input type="color" id="philip-input-color" class="thomas-color-input" value="#2F6F8F" />
+            </label>
+          </div>
+
+          <label class="editor-field">
+            <span>Spejlingspunkt på modsatte side (valgfrit)</span>
+            <select id="philip-input-mirror" class="select-input">
+              <option value="">Ingen spejling</option>
+            </select>
+          </label>
+
+          <label class="editor-field">
+            <span>Titel</span>
+            <input type="text" id="philip-input-title" class="search-input study-plain-input" placeholder="F.eks. Navne & sandhed" required />
+          </label>
+
+          <label class="editor-field">
+            <span>Noter (én linje pr. punkt)</span>
+            <textarea id="philip-input-notes" rows="6" class="editor-textarea" placeholder="Skriv dine noter om dette punkt på ringen..."></textarea>
+          </label>
+
+          <div class="editor-actions">
+            <button type="submit" class="btn btn-primary">Gem punkt</button>
+            <button type="button" id="philip-form-cancel-btn" class="btn btn-secondary">Annullér</button>
+          </div>
+        </form>
+      </div>
     </div>
 
     <!-- Modal til Thomasevangeliet-cirkelens temaer -->

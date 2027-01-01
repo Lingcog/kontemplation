@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Logion 48 diagram">
+  <defs>
+    <radialGradient id="bg48" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FDF9F2"/>
+      <stop offset="100%" stop-color="#F6EEE0"/>
+    </radialGradient>
+    <radialGradient id="peaceGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D6AB69" stop-opacity="0.42"/>
+      <stop offset="65%" stop-color="#E7C97E" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FBF6EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="topEnergy" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6B93B5" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FBF6EE" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur48" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg48)"/>
+
+  <!-- Top koncentration af energi & kommunikation -->
+  <ellipse cx="600" cy="185" rx="280" ry="95" fill="url(#topEnergy)" filter="url(#blur48)"/>
+  <path d="M405,220 C480,150 720,150 795,220" fill="none" stroke="#6B93B5" stroke-width="3" stroke-dasharray="9 9" opacity="0.55"/>
+
+  <!-- Fred & Væren gylden glød i bunden -->
+  <ellipse cx="600" cy="675" rx="310" ry="115" fill="url(#peaceGlow)" filter="url(#blur48)"/>
+  <ellipse cx="600" cy="675" rx="215" ry="52" fill="none" stroke="#D6AB69" stroke-width="2" stroke-dasharray="10 10" opacity="0.65"/>
+
+  <!-- Fælles freds-kuppel om de to skikkelser -->
+  <path d="M310,565 C310,320 890,320 890,565" fill="none" stroke="#8C9988" stroke-width="2.5" stroke-dasharray="12 10" opacity="0.55"/>
+
+  <!-- To bløde side-strømme: Ego sænkes (nedad) -->
+  <path d="M250,350 L250,515" fill="none" stroke="#C39A19" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <path d="M234,498 L250,520 L266,498" fill="none" stroke="#C39A19" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+
+  <path d="M950,350 L950,515" fill="none" stroke="#C39A19" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <path d="M934,498 L950,520 L966,498" fill="none" stroke="#C39A19" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+
+  <!-- To siddende menneskeskikkelser over for hinanden -->
+  <!-- Venstre skikkelse -->
+  <ellipse cx="455" cy="560" rx="82" ry="20" fill="#B5C7D6" opacity="0.45"/>
+  <circle cx="455" cy="422" r="24" fill="#5D7489" opacity="0.82"/>
+  <path d="M455,448 C432,456 420,498 424,548 L486,548 C490,498 478,456 455,448 Z" fill="#5D7489" opacity="0.72"/>
+
+  <!-- Højre skikkelse -->
+  <ellipse cx="745" cy="560" rx="82" ry="20" fill="#B5C7D6" opacity="0.45"/>
+  <circle cx="745" cy="422" r="24" fill="#5D7489" opacity="0.82"/>
+  <path d="M745,448 C722,456 710,498 714,548 L776,548 C780,498 768,456 745,448 Z" fill="#5D7489" opacity="0.72"/>
+
+  <!-- Mellemrummet: spænding der forvandles til guldlys -->
+  <circle cx="600" cy="480" r="54" fill="url(#peaceGlow)"/>
+  <path d="M515,480 C548,465 572,495 600,480 C628,465 652,495 685,480" fill="none" stroke="#C98A54" stroke-width="3" stroke-linecap="round" opacity="0.68"/>
+
+  <!-- Opadgående gylden pil fra Væren/Identitet -->
+  <path d="M600,790 L600,695" fill="none" stroke="#C39A19" stroke-width="5" stroke-linecap="round" opacity="0.78"/>
+  <path d="M584,712 L600,690 L616,712" fill="none" stroke="#C39A19" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"/>
+</svg>

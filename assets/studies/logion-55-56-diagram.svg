@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Logion 55-56 diagram">
+  <defs>
+    <radialGradient id="bg55" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FDF9F2"/>
+      <stop offset="100%" stop-color="#F6EEE0"/>
+    </radialGradient>
+    <radialGradient id="freeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D6AB69" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FBF6EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cosmosGrad" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#87A9C4" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#4A6B8A" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#2E4863" stop-opacity="0.75"/>
+    </radialGradient>
+    <filter id="blur55" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg55)"/>
+
+  <!-- Gylden friheds-aura over den centrale skikkelse -->
+  <circle cx="560" cy="285" r="175" fill="url(#freeGlow)"/>
+
+  <!-- Central stående skikkelse (give slip / frihed) -->
+  <circle cx="560" cy="215" r="28" fill="#5A6875" opacity="0.86"/>
+  <path d="M560,248 C535,256 526,305 530,365 L590,365 C594,305 585,256 560,248 Z" fill="#5A6875" opacity="0.76"/>
+  <path d="M538,365 L522,455 M582,365 L598,455" stroke="#5A6875" stroke-width="11" stroke-linecap="round" opacity="0.76"/>
+
+  <!-- Venstre lænke der løsnes til Familie / Socialisering (Logion 55) -->
+  <path d="M512,462 C445,495 395,525 340,565" fill="none" stroke="#8C5A44" stroke-width="5" stroke-dasharray="12 10" stroke-linecap="round" opacity="0.72"/>
+  <rect x="135" y="510" width="235" height="175" rx="28" fill="none" stroke="#8C7E6B" stroke-width="2.2" stroke-dasharray="10 9" opacity="0.55"/>
+  <ellipse cx="252" cy="598" rx="82" ry="52" fill="#C9A28C" opacity="0.38"/>
+  <ellipse cx="252" cy="598" rx="82" ry="52" fill="none" stroke="#9B6E57" stroke-width="2.8" opacity="0.72"/>
+
+  <!-- Højre lænke der løsnes til Ydre Kosmos / Illusion (Logion 56) -->
+  <path d="M608,462 C675,495 725,525 775,565" fill="none" stroke="#8C5A44" stroke-width="5" stroke-dasharray="12 10" stroke-linecap="round" opacity="0.72"/>
+  <circle cx="845" cy="598" r="108" fill="none" stroke="#5B7894" stroke-width="2.2" stroke-dasharray="10 9" opacity="0.55"/>
+  <circle cx="845" cy="598" r="80" fill="url(#cosmosGrad)"/>
+
+  <!-- Visnen / livløs gren uden ånd til højre for Kosmos -->
+  <path d="M970,635 C1025,622 1075,628 1125,612 M1030,625 L1055,595 M1075,624 L1102,648" fill="none" stroke="#7A6D65" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <line x1="740" y1="735" x2="1125" y2="735" stroke="#8C7E6B" stroke-width="2.5" opacity="0.5"/>
+</svg>

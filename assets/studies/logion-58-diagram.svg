@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Logion 58 diagram">
+  <defs>
+    <radialGradient id="bg58" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FDF9F2"/>
+      <stop offset="100%" stop-color="#F6EEE0"/>
+    </radialGradient>
+    <radialGradient id="lifeGlow58" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E7C26B" stop-opacity="0.48"/>
+      <stop offset="65%" stop-color="#7EA68C" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FBF6EE" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur58" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg58)"/>
+
+  <!-- Venstre: Døde & døende (denne verden / problemer & vanskeligheder) -->
+  <g fill="none" stroke="#7A7370" stroke-linecap="round" opacity="0.58">
+    <path d="M120,375 C185,335 245,415 310,375 C375,335 425,405 480,385" stroke-width="5"/>
+    <path d="M120,450 C190,410 250,490 315,450 C380,410 430,480 485,455" stroke-width="6"/>
+    <path d="M120,525 C185,485 245,565 310,525 C375,485 425,555 480,525" stroke-width="5"/>
+  </g>
+
+  <!-- Midten: Åben, accepterende port ("Livet") -->
+  <circle cx="620" cy="450" r="195" fill="url(#lifeGlow58)"/>
+  <circle cx="620" cy="450" r="112" fill="#FFFDF8" fill-opacity="0.62" stroke="#D6AB69" stroke-width="3.5" stroke-dasharray="12 10"/>
+  <circle cx="620" cy="450" r="46" fill="#D6AB69" opacity="0.32" filter="url(#blur58)"/>
+
+  <!-- Højre: To opadgående/udfoldende strømme (Vækkelse/livskvalitet & Udvikling/bevidsthed) -->
+  <path d="M735,415 C835,365 925,295 1045,250" fill="none" stroke="#C39A19" stroke-width="5.5" stroke-linecap="round" opacity="0.82"/>
+  <path d="M1018,242 L1048,249 L1030,275" fill="none" stroke="#C39A19" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
+
+  <path d="M735,485 C835,535 925,605 1045,650" fill="none" stroke="#4D7E68" stroke-width="5.5" stroke-linecap="round" opacity="0.82"/>
+  <path d="M1030,625 L1048,651 L1018,658" fill="none" stroke="#4D7E68" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
+
+  <!-- Bløde lyskugler ved de to resultater -->
+  <circle cx="1015" cy="260" r="55" fill="#E7C26B" opacity="0.22" filter="url(#blur58)"/>
+  <circle cx="1015" cy="640" r="55" fill="#6F9E84" opacity="0.22" filter="url(#blur58)"/>
+</svg>
